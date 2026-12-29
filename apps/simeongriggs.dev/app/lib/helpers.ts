@@ -1,5 +1,3 @@
-import {useLayoutEffect} from 'react'
-
 export function removeTrailingSlash(s: string) {
   return s.endsWith('/') ? s.slice(0, -1) : s
 }
@@ -8,7 +6,7 @@ function twoDecimals(num: number) {
   return Math.round(num * 100) / 100
 }
 
-export function heightColumnOffset(columns = 16) {
+function heightColumnOffset(columns = 16) {
   if (typeof document === 'undefined') {
     return 0
   }
@@ -40,7 +38,3 @@ export function clipPathInset(
 
   return corners.join(',')
 }
-
-// eslint-disable-next-line no-empty-function
-export const useSSRLayoutEffect =
-  typeof document === 'undefined' ? () => {} : useLayoutEffect
