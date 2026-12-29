@@ -192,6 +192,39 @@ a {
   @apply transition-colors duration-75 ease-out;
 }
 
+/* The page swaps at once, only the banner animates. The header has its own name
+   so that it stays in front of the banner. */
+::view-transition-old(root),
+::view-transition-old(header) {
+  display: none;
+}
+
+::view-transition-new(root),
+::view-transition-new(header) {
+  animation: none;
+}
+
+::view-transition-group(.banner),
+::view-transition-old(.banner),
+::view-transition-new(.banner) {
+  animation-duration: 330ms;
+}
+
+::view-transition-old(.banner),
+::view-transition-new(.banner) {
+  height: 100%;
+  object-fit: cover;
+  overflow: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
 @utility text-vertical {
   writing-mode: vertical-rl;
   text-orientation: mixed;

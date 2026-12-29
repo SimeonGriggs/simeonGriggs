@@ -4,7 +4,7 @@ import {GitHub, X, YouTube} from '~/components/icons'
 import ThemeToggle from '~/components/ThemeToggle'
 
 const menuClasses =
-  'fixed text-sm z-[100] inset-0 bottom-auto md:bottom-0 md:right-auto md:w-1/12 lg:w-1/16 flex items-center justify-center'
+  'fixed text-sm z-[100] [view-transition-name:header] inset-0 bottom-auto md:bottom-0 md:right-auto md:w-1/12 lg:w-1/16 flex items-center justify-center'
 export const buttonClasses =
   'flex items-center justify-center p-1 size-6 text-blue-500 rounded-full bg-white hover:bg-blue-950 hover:text-white'
 
