@@ -7,7 +7,6 @@ declare namespace Cloudflare {
 	}
 	interface Env {
 		SANITY_READ_TOKEN: string;
-		SANITY_WRITE_TOKEN: string;
 		SANITY_SESSION_SECRET: string;
 		VITE_SANITY_PROJECT_ID: string;
 		VITE_SANITY_DATASET: string;
@@ -19,7 +18,7 @@ type StringifyValues<EnvType extends Record<string, unknown>> = {
 	[Binding in keyof EnvType]: EnvType[Binding] extends string ? EnvType[Binding] : string;
 };
 declare namespace NodeJS {
-	interface ProcessEnv extends StringifyValues<Pick<Cloudflare.Env, "SANITY_READ_TOKEN" | "SANITY_WRITE_TOKEN" | "SANITY_SESSION_SECRET" | "VITE_SANITY_PROJECT_ID" | "VITE_SANITY_DATASET" | "VITE_SANITY_API_VERSION">> {}
+	interface ProcessEnv extends StringifyValues<Pick<Cloudflare.Env, "SANITY_READ_TOKEN" | "SANITY_SESSION_SECRET" | "VITE_SANITY_PROJECT_ID" | "VITE_SANITY_DATASET" | "VITE_SANITY_API_VERSION">> {}
 }
 
 // Begin runtime types

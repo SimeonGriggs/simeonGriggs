@@ -1,6 +1,5 @@
 packages:
   - 'apps/simeongriggs.dev'
-  - 'apps/promptplaybook.dev'
   - 'apps/studio'
   - 'apps/functions/comment-telegram'
   - 'apps/functions/update-tints-readme'

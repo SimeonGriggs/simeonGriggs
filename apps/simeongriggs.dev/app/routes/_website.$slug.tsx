@@ -8,12 +8,11 @@ import {
 
 import Article from '~/components/Article'
 import type {loader as layoutLoader} from '~/routes/_website'
-import {getSanityClient, getWriteClient} from '~/sanity/client.server'
+import {getSanityClient} from '~/sanity/client.server'
 import {ARTICLE_QUERY} from '~/sanity/queries'
 import styles from '@repo/tailwind/app.css?url'
 import type {Article as ArticleType} from '~/types/article'
 import {articleZ} from '~/types/article'
-import {commentZ} from '~/types/comment'
 import type {Route} from './+types/_website.$slug'
 
 export const handle = {id: `article`}
@@ -72,34 +71,7 @@ export const meta: MetaFunction<
   ]
 }
 
-export const action = async ({request, context}: Route.ActionArgs) => {
-  const body = await request.formData()
-
-  // Basic honeypot check
-  if (body?.get(`validation`)) {
-    return null
-  }
-
-  const comment = commentZ.parse({
-    _type: 'comment',
-    content: String(body.get(`content`)),
-    name: String(body.get(`name`)),
-    commentKey: String(body.get(`_key`)),
-    email: String(body.get(`email`)),
-    commentOn: {
-      _type: `reference`,
-      _ref: String(body.get(`_id`)),
-    },
-  })
-
-  const data = await getWriteClient(context)
-    .create(comment)
-    .then((res) => res)
-
-  return data
-}
-
-export const loader = async ({request, params, context}: Route.LoaderArgs) => {
+export const loader = async ({params, context}: Route.LoaderArgs) => {
   const query = ARTICLE_QUERY
 
   const article = await getSanityClient(context)

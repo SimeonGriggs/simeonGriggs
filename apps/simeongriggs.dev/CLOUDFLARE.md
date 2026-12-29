@@ -40,7 +40,6 @@ Configure these public variables in Production and Previews Base:
 Configure these secrets in Production and Previews Base:
 
 - `SANITY_READ_TOKEN`
-- `SANITY_WRITE_TOKEN`
 - `SANITY_SESSION_SECRET`
 
 The empty `previews` block lets Worker Previews use the runtime settings stored in Previews Base. Do not pass `--ignore-base-config`. The `keep_vars` setting preserves Production variables when CF Builds deploys. Production and Worker Previews use separate runtime settings.
@@ -53,7 +52,7 @@ For local development, put values in the gitignored `.dev.vars` file. This local
 
 CF Builds uses `npx wrangler preview` for non-production branches. Project Wrangler must remain at `4.135.0` or later. Keep the empty `previews` block and configure values in Previews Base so each new Preview receives its runtime settings without checked-in duplicates.
 
-Previews Base has the three public variables copied from Production and all three secrets loaded from the supplied local source. Secret names were verified without displaying values. New Previews inherit these settings; existing Previews need their secrets updated separately. Cloudflare cannot export Production secret values for comparison.
+Previews Base has the three public variables copied from Production and both secrets loaded from the supplied local source. Secret names were verified without displaying values. New Previews inherit these settings; existing Previews need their secrets updated separately. Cloudflare cannot export Production secret values for comparison.
 
 Do not run the remote preview command locally. Push a branch, wait for CF Builds, and verify the Preview URL before merging.
 

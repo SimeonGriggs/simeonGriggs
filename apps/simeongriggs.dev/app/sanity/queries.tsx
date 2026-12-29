@@ -76,8 +76,7 @@ export const ARTICLE_QUERY = groq`*[_type == "article" && slug.current == $slug]
             ${SANITY_IMAGE_OBJECT_STUB_ASSET}
           }
         }
-    },
-    "comments": *[_type == "comment" && references(^._id)].commentKey
+    }
   }`
 
 export const TALK_PROJECTION = groq`

@@ -1,5 +1,4 @@
 import {
-  BookOpenIcon,
   ChatBubbleBottomCenterIcon,
   CogIcon,
   DocumentTextIcon,
@@ -22,7 +21,6 @@ type IconName =
   | 'siteMeta'
   | 'tailwind'
   | 'youtube'
-  | 'playbook'
 
 type IconData = {
   name: IconName
@@ -50,11 +48,6 @@ const icons: IconData[] = [
     name: `talk`,
     icon: <PhoneIcon />,
     color: `orange`,
-  },
-  {
-    name: `playbook`,
-    icon: <BookOpenIcon />,
-    color: `cyan`,
   },
   {
     name: `siteMeta`,

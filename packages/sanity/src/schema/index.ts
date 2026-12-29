@@ -10,7 +10,6 @@ import {portableTextType} from './objects/portableTextType'
 import {buttonType} from './objects/buttonType'
 import {seoType} from './objects/seoType'
 import {videoType} from './objects/videoType'
-import {playbookType} from './documents/playbookType'
 import {externalArticleType} from './documents/externalArticleType'
 
 export const schemaTypes = [
@@ -21,7 +20,6 @@ export const schemaTypes = [
   tailwindType,
   talkType,
   externalArticleType,
-  playbookType,
   // objects
   seoType,
   portableTextType,
