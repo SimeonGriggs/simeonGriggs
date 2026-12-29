@@ -275,7 +275,7 @@ function Tabs({tabs, current, onChange}: TabsProps) {
           value={current}
           aria-label="Select a tab"
           onChange={(event) => onChange(event.target.value)}
-          className="w-full appearance-none rounded-md bg-white py-2 pr-8 pl-3 text-base text-gray-900 outline -outline-offset-1 outline-gray-300 focus:outline-2 focus:-outline-offset-2 focus:outline-blue-600 dark:bg-blue-950"
+          className="col-start-1 row-start-1 w-full appearance-none rounded-md bg-white py-2 pr-8 pl-3 text-base text-gray-900 outline -outline-offset-1 outline-gray-300 focus:outline-2 focus:-outline-offset-2 focus:outline-blue-600 dark:bg-blue-950 dark:text-white dark:outline-blue-300"
         >
           {tabs.map((tab) => (
             <option value={tab} key={tab}>
@@ -285,7 +285,7 @@ function Tabs({tabs, current, onChange}: TabsProps) {
         </select>
         <ChevronDownIcon
           aria-hidden="true"
-          className="pointer-events-none col-start-1 row-start-1 mr-3 size-5 self-center justify-self-end text-blue-500"
+          className="pointer-events-none col-start-1 row-start-1 mr-3 size-5 self-center justify-self-end text-blue-500 dark:text-blue-200"
         />
       </div>
       <div className="sticky top-0 z-10 hidden bg-white lg:block dark:bg-blue-950">

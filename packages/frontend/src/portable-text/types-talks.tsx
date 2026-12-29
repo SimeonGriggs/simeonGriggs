@@ -23,10 +23,9 @@ type TalkCardProps = {
   eventDate: string
   location: string
   image: {
-    alt: string
-    url: string
     asset: {
       _id: string
+      altText?: string | null
     }
   }
   video: {
@@ -55,7 +54,7 @@ function TalkCard(props: TalkCardProps) {
         </div>
       ) : (
         <img
-          alt={props.image?.alt || ''}
+          alt={props.image?.asset?.altText || ''}
           src={image(props.image).width(1980).height(1080).url()}
           className="w-full rounded-2xl"
         />
