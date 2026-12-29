@@ -22,7 +22,7 @@ export function Video(props: VideoProps) {
         <iframe
           title={title ?? `Loom video`}
           loading="lazy"
-          className="absolute left-0 top-0 h-full w-full"
+          className="absolute top-0 left-0 h-full w-full"
           src={loomEmbedUrl}
           allowFullScreen
         />
@@ -40,7 +40,7 @@ export function Video(props: VideoProps) {
       className="group relative aspect-video"
     >
       <div className="absolute inset-0 z-10 flex items-center justify-center bg-blue-500/50 text-white transition-colors duration-1000 group-hover:bg-blue-500/20">
-        <PlayIcon className="duration-250 h-auto w-1/6 transition-transform group-hover:scale-125" />
+        <PlayIcon className="h-auto w-1/6 transition-transform duration-250 group-hover:scale-125" />
       </div>
       <img
         src={poster ?? `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`}

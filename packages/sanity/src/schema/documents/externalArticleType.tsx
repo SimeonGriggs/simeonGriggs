@@ -27,17 +27,22 @@ function validateUrlForSource(
   const path = parsed.pathname
 
   if (source === 'planetscale') {
-    if (host !== 'planetscale.com') return 'PlanetScale URLs must be on planetscale.com'
-    if (!path.startsWith('/blog/')) return 'PlanetScale URLs must start with /blog/'
+    if (host !== 'planetscale.com')
+      return 'PlanetScale URLs must be on planetscale.com'
+    if (!path.startsWith('/blog/'))
+      return 'PlanetScale URLs must start with /blog/'
   }
 
   if (source === 'sanity_guides') {
-    if (host !== 'www.sanity.io') return 'Sanity guide URLs must be on www.sanity.io'
-    if (!path.startsWith('/guides/')) return 'Sanity guide URLs must start with /guides/'
+    if (host !== 'www.sanity.io')
+      return 'Sanity guide URLs must be on www.sanity.io'
+    if (!path.startsWith('/guides/'))
+      return 'Sanity guide URLs must start with /guides/'
   }
 
   if (source === 'sanity_learn') {
-    if (host !== 'www.sanity.io') return 'Sanity learn URLs must be on www.sanity.io'
+    if (host !== 'www.sanity.io')
+      return 'Sanity learn URLs must be on www.sanity.io'
     if (!path.startsWith('/learn/course/'))
       return 'Sanity learn URLs must start with /learn/course/'
   }
@@ -106,7 +111,9 @@ export const externalArticleType = defineType({
         rule.custom((value, context) => {
           const document = context?.document as UnlistedDoc | undefined
           if (document?.unlisted) return true
-          return typeof value === 'string' && value ? true : 'Published date is required'
+          return typeof value === 'string' && value
+            ? true
+            : 'Published date is required'
         }),
     }),
     defineField({
@@ -126,7 +133,9 @@ export const externalArticleType = defineType({
         rule.custom((value, context) => {
           const document = context?.document as UnlistedDoc | undefined
           if (document?.unlisted) return true
-          return typeof value === 'string' && value ? true : 'Summary is required'
+          return typeof value === 'string' && value
+            ? true
+            : 'Summary is required'
         }),
     }),
   ],
@@ -152,4 +161,3 @@ export const externalArticleType = defineType({
     },
   },
 })
-
