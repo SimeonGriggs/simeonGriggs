@@ -22,7 +22,6 @@ import {getEnv} from '~/env.server'
 import {getPreviewPerspective} from '~/sanity/preview.server'
 import {resolveSanityConfig} from '~/sanity/resolveSanityConfig'
 import {getBodyClassNames} from '~/lib/getBodyClassNames'
-import {getDomainUrl} from '~/lib/getDomainUrl'
 
 export const handle = {id: `root`}
 
@@ -65,9 +64,6 @@ export const loader = async ({request, context}: LoaderFunctionArgs) => {
     preview: Boolean(await getPreviewPerspective(request, context)),
     themePreference: themePreference || 'light',
     sanity: resolveSanityConfig(getEnv(context)),
-    requestInfo: {
-      origin: getDomainUrl(request),
-    },
   }
 }
 
@@ -86,7 +82,7 @@ export function Layout({children}: {children: ReactNode}) {
         <meta name="theme-color" content="#2522fc" />
         <meta name="color-scheme" content={themePreference} />
         <meta name="type" content="website" />
-        {data ? <CanonicalLink origin={data.requestInfo.origin} /> : null}
+        <CanonicalLink />
       </head>
       <body className={getBodyClassNames(themePreference)}>
         {children}

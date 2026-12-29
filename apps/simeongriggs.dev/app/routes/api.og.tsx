@@ -1,11 +1,13 @@
 import {createImageUrlBuilder} from '@sanity/image-url'
 import type {SanityImageSource} from '@sanity/asset-utils'
 import {cloudflareContext, getEnv} from '~/env.server'
+import {ogCacheKey} from '~/og/cacheKey'
 import {renderOgImage} from '~/og/render.server'
 import {getSanityClient} from '~/sanity/client.server'
 import type {Route} from './+types/api.og'
 
 type OgDocument = {
+  _updatedAt?: string | null
   title?: string | null
   published?: string | null
   updated?: string | null
@@ -19,19 +21,19 @@ export async function loader({request, context}: Route.LoaderArgs) {
     return new Response('Invalid document ID', {status: 400})
   }
 
-  const cache = (caches as CacheStorage & {default: Cache}).default
-  const cacheKey = new Request(url.toString())
-  const cached = await cache.match(cacheKey)
-  if (cached) return cached
-
   const client = getSanityClient(context)
   const doc = id
     ? await client.fetch<OgDocument | null>(
-        '*[_id == $id][0]{title,published,updated,image{asset,crop,hotspot}}',
+        '*[_id == $id][0]{_updatedAt,title,published,updated,image{asset,crop,hotspot}}',
         {id},
       )
     : {title: 'Hello, internet!'}
   if (!doc) return new Response('Document not found', {status: 404})
+
+  const cache = (caches as CacheStorage & {default: Cache}).default
+  const cacheKey = ogCacheKey(url.origin, id, doc._updatedAt)
+  const cached = await cache.match(cacheKey)
+  if (cached) return cached
 
   const env = getEnv(context)
   if (!env.ASSETS) throw new Error('Missing ASSETS binding for OG fonts')
