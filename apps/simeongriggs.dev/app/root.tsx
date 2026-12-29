@@ -8,6 +8,7 @@ import {
   Scripts,
   ScrollRestoration,
   isRouteErrorResponse,
+  useLoaderData,
   useRouteError,
   useRouteLoaderData,
 } from 'react-router'
@@ -15,8 +16,10 @@ import {z} from 'zod'
 
 import CanonicalLink from '~/components/CanonicalLink'
 import {ErrorPage} from '~/components/ErrorPage'
+import {Preview} from '~/components/Preview'
 import {themePreferenceCookie} from '~/cookies'
 import {getEnv} from '~/env.server'
+import {getPreviewPerspective} from '~/sanity/preview.server'
 import {resolveSanityConfig} from '~/sanity/resolveSanityConfig'
 import {getBodyClassNames} from '~/lib/getBodyClassNames'
 import {getDomainUrl} from '~/lib/getDomainUrl'
@@ -59,6 +62,7 @@ export const loader = async ({request, context}: LoaderFunctionArgs) => {
     .parse(cookie.themePreference)
 
   return {
+    preview: Boolean(await getPreviewPerspective(request, context)),
     themePreference: themePreference || 'light',
     sanity: resolveSanityConfig(getEnv(context)),
     requestInfo: {
@@ -94,7 +98,14 @@ export function Layout({children}: {children: ReactNode}) {
 }
 
 export default function App() {
-  return <Outlet />
+  const {preview} = useLoaderData<typeof loader>()
+
+  return (
+    <>
+      <Outlet />
+      {preview ? <Preview /> : null}
+    </>
+  )
 }
 
 export function ErrorBoundary() {

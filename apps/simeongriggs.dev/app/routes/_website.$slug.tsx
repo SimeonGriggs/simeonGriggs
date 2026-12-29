@@ -8,7 +8,7 @@ import {
 
 import Article from '~/components/Article'
 import type {loader as layoutLoader} from '~/routes/_website'
-import {getSanityClient} from '~/sanity/client.server'
+import {getRequestClient} from '~/sanity/preview.server'
 import {ARTICLE_QUERY} from '~/sanity/queries'
 import type {Article as ArticleType} from '~/types/article'
 import {articleZ} from '~/types/article'
@@ -63,10 +63,11 @@ export const meta: MetaFunction<
   ]
 }
 
-export const loader = async ({params, context}: Route.LoaderArgs) => {
+export const loader = async ({request, params, context}: Route.LoaderArgs) => {
   const query = ARTICLE_QUERY
 
-  const article = await getSanityClient(context)
+  const sanity = await getRequestClient(request, context)
+  const article = await sanity
     .fetch<ArticleType | null>(query, params)
     .then((result) => {
       return result ? articleZ.parse(result) : null

@@ -3,7 +3,7 @@ import {useLoaderData} from 'react-router'
 import {Timeline} from '~/components/Timeline'
 import {useRootLoaderData} from '~/hooks/useRootLoaderData'
 import {sortArticles} from '~/lib/sortArticles'
-import {getSanityClient} from '~/sanity/client.server'
+import {getRequestClient} from '~/sanity/preview.server'
 import {HOME_QUERY} from '~/sanity/queries'
 import {parseCombinedStubs} from '~/types/stubs'
 import {components, Heading} from '@repo/frontend'
@@ -16,7 +16,8 @@ export const loader = async ({request, context}: Route.LoaderArgs) => {
   const query = HOME_QUERY
   const params = {}
 
-  const data = await getSanityClient(context)
+  const sanity = await getRequestClient(request, context)
+  const data = await sanity
     .fetch(query, params)
     .then((result) => parseCombinedStubs(result))
 

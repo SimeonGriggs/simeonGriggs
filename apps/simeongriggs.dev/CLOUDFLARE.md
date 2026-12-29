@@ -39,8 +39,8 @@ Configure these public variables in Production and Previews Base:
 
 Configure these secrets in Production and Previews Base:
 
-- `SANITY_READ_TOKEN`
-- `SANITY_SESSION_SECRET`
+- `SANITY_READ_TOKEN`: a Viewer token that lets Studio preview read drafts
+- `SANITY_SESSION_SECRET`: any random string, used to sign the preview cookie
 
 The empty `previews` block lets Worker Previews use the runtime settings stored in Previews Base. Do not pass `--ignore-base-config`. The `keep_vars` setting preserves Production variables when CF Builds deploys. Production and Worker Previews use separate runtime settings.
 

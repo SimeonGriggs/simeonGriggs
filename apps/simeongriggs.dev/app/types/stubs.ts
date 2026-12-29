@@ -80,12 +80,15 @@ export type CombinedStubs = z.infer<typeof combinedStubZ>[]
  * (and logged) instead of failing every page that lists it.
  */
 export function parseCombinedStubs(result: unknown): CombinedStubs {
-  return z.array(z.unknown()).parse(result).flatMap((item) => {
-    const parsed = combinedStubZ.safeParse(item)
-    if (parsed.success) return [parsed.data]
+  return z
+    .array(z.unknown())
+    .parse(result)
+    .flatMap((item) => {
+      const parsed = combinedStubZ.safeParse(item)
+      if (parsed.success) return [parsed.data]
 
-    const id = (item as {_id?: unknown} | null)?._id
-    console.error(`Skipped invalid document ${id}`, parsed.error.issues)
-    return []
-  })
+      const id = (item as {_id?: unknown} | null)?._id
+      console.error(`Skipped invalid document ${id}`, parsed.error.issues)
+      return []
+    })
 }
