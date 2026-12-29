@@ -8,6 +8,9 @@ Production deployments and remote preview uploads run only through Cloudflare Wo
 2. Start the app with `pnpm --filter simeongriggs-blog dev`.
 3. Generate Cloudflare and route types with `pnpm --filter simeongriggs-blog cf-typegen`.
 4. Run `pnpm --filter simeongriggs-blog test`, `pnpm --filter simeongriggs-blog typecheck`, and `pnpm --filter simeongriggs-blog build` before pushing.
+5. After a build, run `pnpm --filter simeongriggs-blog test:worker` to request the built site's pages with Sanity replaced by fixtures.
+
+The `Checks` GitHub workflow runs the same commands on every pull request.
 
 `pnpm --filter simeongriggs-blog preview` builds and serves the app locally with Vite. It does not publish a Cloudflare preview.
 
