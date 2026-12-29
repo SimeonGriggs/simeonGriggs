@@ -1,10 +1,9 @@
 import type {PortableTextTypeComponentProps} from '@portabletext/react'
-import {Link} from 'react-router'
 import {image} from '../image'
 import {Video} from './video'
 
 type TypeTalksValue = {
-  talks: TalkCardProps[]
+  talks?: TalkCardProps[] | null
 }
 
 export function TypeTalks(
@@ -12,33 +11,37 @@ export function TypeTalks(
 ) {
   const {talks} = props.value
 
-  return talks.map((talk) => <TalkCard key={talk._id} {...talk} />)
+  return (talks ?? []).map((talk) => <TalkCard key={talk._id} {...talk} />)
 }
 
 type TalkCardProps = {
   _id: string
-  title: string
-  link: string
-  event: string
-  eventDate: string
-  location: string
+  title: string | null
+  link: string | null
+  event: string | null
+  eventDate: string | null
+  location: string | null
   image: {
     asset: {
       _id: string
       altText?: string | null
-    }
-  }
+    } | null
+  } | null
   video: {
-    url: string
-  }
+    url: string | null
+  } | null
 }
 
 function TalkCard(props: TalkCardProps) {
   const {title, video, link, event, eventDate, location} = props
   const clickableLink = link ?? video?.url
-  const EventDescription = () => (
+  const poster = props.image?.asset
+    ? image(props.image).width(1980).height(1080).url()
+    : undefined
+  const eventDescription = (
     <>
-      <strong>{event}</strong> {eventDate}, {location ?? 'Remote'}
+      <strong>{event}</strong> {eventDate ? `${eventDate}, ` : null}
+      {location ?? 'Remote'}
     </>
   )
 
@@ -46,29 +49,25 @@ function TalkCard(props: TalkCardProps) {
     <>
       {video?.url ? (
         <div className="aspect-video w-full overflow-hidden rounded-2xl">
-          <Video
-            url={video.url}
-            title={title ?? ``}
-            poster={image(props.image).width(1980).height(1080).url()}
-          />
+          <Video url={video.url} title={title ?? ``} poster={poster} />
         </div>
-      ) : (
+      ) : poster ? (
         <img
           alt={props.image?.asset?.altText || ''}
-          src={image(props.image).width(1980).height(1080).url()}
+          src={poster}
           className="w-full rounded-2xl"
         />
-      )}
-      <h3 className="mt-6 text-xl/8 font-medium tracking-tight text-gray-950 first:mt-0 last:mb-0">
+      ) : null}
+      <h3 className="mt-6 text-xl/8 font-medium tracking-tight text-gray-950 first:mt-0 last:mb-0 dark:text-white">
         {video?.url ? (
-          <Link
-            to={video.url}
-            prefetch="intent"
-            className="block hover:bg-blue-500 hover:text-white"
+          <a
+            href={video.url}
             target="_blank"
+            rel="noopener noreferrer"
+            className="block hover:bg-blue-500 hover:text-white"
           >
             {title}
-          </Link>
+          </a>
         ) : (
           <>{title}</>
         )}
@@ -79,14 +78,14 @@ function TalkCard(props: TalkCardProps) {
           {clickableLink ? (
             <a
               href={clickableLink}
-              target="blank"
+              target="_blank"
               rel="noopener noreferrer"
               className="inline-flex gap-2"
             >
-              <EventDescription />
+              {eventDescription}
             </a>
           ) : (
-            <EventDescription />
+            eventDescription
           )}
         </p>
       ) : null}

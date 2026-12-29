@@ -1,4 +1,4 @@
-import {Outlet, ScrollRestoration, useLoaderData} from 'react-router'
+import {Outlet, useLoaderData} from 'react-router'
 import {
   OG_IMAGE_HEIGHT,
   OG_IMAGE_WIDTH,
@@ -79,7 +79,6 @@ export default function Website() {
       <main id="content" tabIndex={-1} className="outline-none">
         <Outlet />
       </main>
-      <ScrollRestoration />
     </>
   )
 }

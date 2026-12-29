@@ -2,18 +2,20 @@ import type {PortableTextTypeComponentProps} from '@portabletext/react'
 import {image} from '../image'
 
 type TypeGalleryValue = {
-  images: {
-    _id: string
-    url: string
-    altText?: string | null
-    description: string
-  }[]
+  images?:
+    | {
+        _id: string
+        url: string
+        altText?: string | null
+        description: string
+      }[]
+    | null
 }
 
 export function TypeGallery(
   props: PortableTextTypeComponentProps<TypeGalleryValue>,
 ) {
-  const {images = []} = props.value
+  const images = props.value.images ?? []
 
   return (
     <>

@@ -3,7 +3,7 @@ import {after, before, mock, test} from 'node:test'
 import {PNG} from 'pngjs'
 import {createTestHarness} from 'wrangler'
 
-import {article, home, siteMeta} from './fixtures'
+import {article, home, siteMeta, unfinishedArticle} from './fixtures'
 
 /**
  * Runs the production build in the Workers runtime, with Sanity replaced by
@@ -30,7 +30,11 @@ function answerQuery(url: URL) {
   if (query.includes('_id == "siteMeta"')) return siteMeta
   if (query.includes('"externalArticle"')) return home
   if (query.includes('slug.current == $slug')) {
-    return param('slug') === article.slug.current ? article : null
+    return (
+      [article, unfinishedArticle].find(
+        ({slug}) => slug.current === param('slug'),
+      ) ?? null
+    )
   }
   if (query.includes('_id == $id')) {
     return param('id') === article._id ? {...article, image: null} : null
@@ -80,6 +84,26 @@ test('article page renders its content and sharing metadata', async () => {
     html,
     /property="og:image" content="[^"]*\/api\/og\?id=article-1/,
   )
+})
+
+test('unfinished content does not stop an article from rendering', async () => {
+  const response = await server.fetch(`/${unfinishedArticle.slug.current}`)
+  assert.equal(response.status, 200)
+  const html = (await response.text()).replace(/<script[\s\S]*?<\/script>/g, '')
+  assert.ok(html.includes('A bare talk'))
+  assert.ok(html.includes('Still here at the end'))
+  assert.match(
+    html,
+    /<a [^>]*href="https:\/\/example\.com\/"[^>]*>Working link<\/a>/,
+  )
+  assert.doesNotMatch(html, /<a [^>]*>Link /)
+})
+
+test('table of contents shows whole headings and skips empty ones', async () => {
+  const response = await server.fetch(`/${unfinishedArticle.slug.current}`)
+  const html = await response.text()
+  assert.match(html, /<a [^>]*#s-split"[^>]*>Using useEffect well<\/a>/)
+  assert.doesNotMatch(html, /#s-empty"/)
 })
 
 test('unknown slugs return a 404', async () => {

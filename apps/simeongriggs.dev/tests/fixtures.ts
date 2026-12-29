@@ -41,6 +41,52 @@ export const article = {
   content: [heading, block('body', 'normal', 'Body of the first article')],
 }
 
+const withMark = (key: string, text: string, mark: object) => ({
+  ...block(key, 'normal', text),
+  markDefs: [{_key: 'mark', ...mark}],
+  children: [{_type: 'span', _key: `${key}-0`, text, marks: ['mark']}],
+})
+
+const splitHeading = {
+  ...block('split', 'h2', ''),
+  children: ['Using ', 'useEffect', ' well'].map((text, i) => ({
+    _type: 'span',
+    _key: `split-${i}`,
+    text,
+    marks: i === 1 ? ['code'] : [],
+  })),
+}
+
+/** What a preview can contain while an editor is part way through a post. */
+export const unfinishedArticle = {
+  ...article,
+  _id: 'article-2',
+  slug: {current: 'unfinished-article'},
+  tableOfContents: [splitHeading, block('empty', 'h2', '')],
+  content: [
+    splitHeading,
+    {_type: 'image', _key: 'image', asset: null},
+    {_type: 'video', _key: 'video', url: null},
+    {_type: 'video', _key: 'bad-video', url: 'not a url'},
+    {_type: 'gallery', _key: 'gallery', images: null},
+    {
+      _type: 'talks',
+      _key: 'talks',
+      talks: [{_id: 'talk', title: 'A bare talk'}],
+    },
+    withMark('no-href', 'Link without an address', {_type: 'link'}),
+    withMark('no-slug', 'Link to a deleted post', {
+      _type: 'reference',
+      slug: null,
+    }),
+    withMark('good-link', 'Working link', {
+      _type: 'link',
+      href: 'https://example.com/',
+    }),
+    block('last', 'normal', 'Still here at the end'),
+  ],
+}
+
 /** One of each document type the home page shows, newest first. */
 export const home = [
   {

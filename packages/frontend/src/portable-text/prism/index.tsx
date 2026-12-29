@@ -3,7 +3,7 @@ import {stegaClean} from '@sanity/client/stega'
 import clsx from 'clsx'
 import type {Language, RenderProps} from 'prism-react-renderer'
 import {Highlight} from 'prism-react-renderer'
-import {useRef, useState} from 'react'
+import {useMemo, useRef, useState} from 'react'
 import {useCopyToClipboard} from 'usehooks-ts'
 
 import {simeonGriggsTheme} from './simeon-griggs-theme'
@@ -16,14 +16,15 @@ type PrismProps = {
 
 export default function Prism(props: PrismProps) {
   const {language, highlightedLines = []} = props
-  const [code] = useState(stegaClean(props.code))
+  const code = useMemo(() => stegaClean(props.code), [props.code])
 
   const [buttonLabel, setButtonLabel] = useState<`Copy` | `Copied`>(`Copy`)
   const copyButtonRef = useRef<HTMLButtonElement>(null)
-  const [, setCopiedText] = useCopyToClipboard()
+  const [, copy] = useCopyToClipboard()
 
-  const handleCopy = () => {
-    setCopiedText(code.trim())
+  const handleCopy = async () => {
+    // False when the browser blocks the clipboard
+    if (!(await copy(code.trim()))) return
 
     setButtonLabel(`Copied`)
 
@@ -45,7 +46,7 @@ export default function Prism(props: PrismProps) {
     <div className="relative">
       <button
         className="absolute right-0 bottom-0 flex items-center gap-1 bg-blue-500 px-3 py-2 font-mono text-xs text-white transition-colors duration-500 ease-in-out hover:bg-blue-600 focus:bg-white focus:text-blue-500"
-        onClick={handleCopy}
+        onClick={() => void handleCopy()}
         ref={copyButtonRef}
       >
         <ClipboardIcon className="h-auto w-4" />
