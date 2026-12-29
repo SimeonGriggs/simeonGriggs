@@ -1,4 +1,4 @@
-import type {LinksFunction, MetaFunction} from 'react-router'
+import type {MetaFunction} from 'react-router'
 import {useLoaderData} from 'react-router'
 import {
   OG_IMAGE_HEIGHT,
@@ -8,21 +8,13 @@ import {
 
 import Article from '~/components/Article'
 import type {loader as layoutLoader} from '~/routes/_website'
-import {getSanityClient} from '~/sanity/client.server'
+import {getRequestClient} from '~/sanity/preview.server'
 import {ARTICLE_QUERY} from '~/sanity/queries'
-import styles from '@repo/tailwind/app.css?url'
 import type {Article as ArticleType} from '~/types/article'
 import {articleZ} from '~/types/article'
 import type {Route} from './+types/_website.$slug'
 
 export const handle = {id: `article`}
-
-export const links: LinksFunction = () => {
-  return [
-    {rel: 'preload', href: styles, as: 'style'},
-    {rel: 'stylesheet', href: styles},
-  ]
-}
 
 export const meta: MetaFunction<
   typeof loader,
@@ -71,10 +63,11 @@ export const meta: MetaFunction<
   ]
 }
 
-export const loader = async ({params, context}: Route.LoaderArgs) => {
+export const loader = async ({request, params, context}: Route.LoaderArgs) => {
   const query = ARTICLE_QUERY
 
-  const article = await getSanityClient(context)
+  const sanity = await getRequestClient(request, context)
+  const article = await sanity
     .fetch<ArticleType | null>(query, params)
     .then((result) => {
       return result ? articleZ.parse(result) : null

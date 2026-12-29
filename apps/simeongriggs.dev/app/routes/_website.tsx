@@ -8,7 +8,7 @@ import {
 import {Banner} from '~/components/Banner'
 import Header from '~/components/Header'
 import {removeTrailingSlash} from '~/lib/helpers'
-import {getSanityClient} from '~/sanity/client.server'
+import {getRequestClient} from '~/sanity/preview.server'
 import {SITE_META_QUERY} from '~/sanity/queries'
 import type {SiteMeta} from '~/types/siteMeta'
 import {siteMetaZ} from '~/types/siteMeta'
@@ -53,7 +53,8 @@ export const loader = async ({request, context}: Route.LoaderArgs) => {
   const query = SITE_META_QUERY
   const params = {}
 
-  const siteMeta = await getSanityClient(context)
+  const sanity = await getRequestClient(request, context)
+  const siteMeta = await sanity
     .fetch<SiteMeta>(query, params)
     .then((result) => {
       return siteMetaZ.parse(result)

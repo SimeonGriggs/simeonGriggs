@@ -44,3 +44,7 @@ export const sanityImageObjectExtendedZ = z.object({
     .optional()
     .transform((v) => v ?? undefined),
 })
+
+// An image field can exist without an asset, such as after an upload is removed.
+// Treat that as no image, so the rest of the document still renders
+export const optionalImageZ = sanityImageObjectExtendedZ.nullable().catch(null)

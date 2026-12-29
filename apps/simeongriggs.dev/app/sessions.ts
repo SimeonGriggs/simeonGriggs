@@ -10,7 +10,15 @@ function getSessionStorage(env: AppEnv) {
     cookie: {
       name: PREVIEW_SESSION_NAME,
       secrets: [getRequiredEnvValue(env, 'SANITY_SESSION_SECRET')],
-      sameSite: 'lax',
+      httpOnly: true,
+      maxAge: 60 * 60 * 12,
+      // Studio shows the site in an iframe on another domain. Browsers only
+      // send the cookie there when it is SameSite=None, and those that block
+      // third-party cookies also need it to be partitioned
+      partitioned: true,
+      path: '/',
+      sameSite: 'none',
+      secure: true,
     },
   })
 }
