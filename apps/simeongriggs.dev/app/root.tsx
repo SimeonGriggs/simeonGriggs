@@ -26,8 +26,8 @@ import {getBodyClassNames} from '~/lib/getBodyClassNames'
 export const handle = {id: `root`}
 
 const fonts = [
+  `/fonts/Archivo-Variable.woff2`,
   `/fonts/JetBrainsMono-Regular.woff2`,
-  `/fonts/JetBrainsMono-Bold.woff2`,
 ]
 
 export const links: LinksFunction = () => {

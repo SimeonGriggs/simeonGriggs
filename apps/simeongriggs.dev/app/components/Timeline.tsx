@@ -108,9 +108,11 @@ function Summary({
 function Video({
   article,
   pillText,
+  thumbnailSrcSet,
 }: {
   article: YouTubeVideoStub
   pillText?: string
+  thumbnailSrcSet?: string
 }) {
   return (
     <article className="relative w-full min-w-0 overflow-hidden rounded-tl-lg rounded-tr-4xl rounded-b-lg bg-white shadow-md ring-1 shadow-black/5 ring-black/5 dark:bg-blue-900">
@@ -118,6 +120,9 @@ function Video({
         {article.thumbnailUrl ? (
           <img
             alt=""
+            loading="lazy"
+            sizes="(min-width: 768px) 50vw, 100vw"
+            srcSet={thumbnailSrcSet}
             src={article.thumbnailUrl}
             className="absolute inset-0 -z-10 size-full object-cover"
           />
@@ -163,8 +168,21 @@ function Video({
   )
 }
 
+const THUMBNAIL_WIDTHS = [480, 768, 1280, 1920]
+
 function Talk({article}: {article: TalkStub}) {
   const sanity = useSanityConfig()
+  const {image} = article
+  const thumbnailSrcSet = image
+    ? THUMBNAIL_WIDTHS.map((width) => {
+        const url = urlFor(image, sanity)
+          .width(width)
+          .height((width * 9) / 16)
+          .auto('format')
+          .url()
+        return `${url} ${width}w`
+      }).join(', ')
+    : undefined
 
   // Transform TalkStub to YouTubeVideoStub format for Video component
   const videoProps: YouTubeVideoStub = {
@@ -184,7 +202,13 @@ function Talk({article}: {article: TalkStub}) {
       : null,
   }
 
-  return <Video article={videoProps} pillText="Talk" />
+  return (
+    <Video
+      article={videoProps}
+      pillText="Talk"
+      thumbnailSrcSet={thumbnailSrcSet}
+    />
+  )
 }
 
 function External({article}: {article: ExternalArticleStub}) {

@@ -1,0 +1,7 @@
+# File names in /assets change whenever their contents do
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Font names don't change, so let browsers check again each month
+/fonts/*
+  Cache-Control: public, max-age=2592000
