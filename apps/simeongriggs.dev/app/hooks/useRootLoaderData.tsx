@@ -1,7 +1,7 @@
 import {useRouteLoaderData} from 'react-router'
 
-export function useRootLoaderData() {
-  const data = useRouteLoaderData('routes/_website') as any
+import type {loader} from '~/routes/_website'
 
-  return data
+export function useRootLoaderData() {
+  return useRouteLoaderData<typeof loader>('routes/_website')
 }

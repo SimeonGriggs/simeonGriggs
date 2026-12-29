@@ -17,8 +17,6 @@ export const articleStubZ = z.object({
 
 export type ArticleStub = z.infer<typeof articleStubZ>
 
-export const articleStubsZ = z.array(articleStubZ)
-
 export const talkStubZ = z.object({
   _id: z.string(),
   _type: z.literal('talk'),
@@ -48,8 +46,6 @@ export const externalArticleStubZ = z.object({
 
 export type ExternalArticleStub = z.infer<typeof externalArticleStubZ>
 
-export const externalArticleStubsZ = z.array(externalArticleStubZ)
-
 // YouTube Video Documents, from this blog
 export const youTubeVideoStubZ = z.object({
   _id: z.string(),
@@ -63,8 +59,6 @@ export const youTubeVideoStubZ = z.object({
 })
 
 export type YouTubeVideoStub = z.infer<typeof youTubeVideoStubZ>
-
-export const youTubeVideoStubsZ = z.array(youTubeVideoStubZ)
 
 const combinedStubZ = z.discriminatedUnion('_type', [
   articleStubZ,

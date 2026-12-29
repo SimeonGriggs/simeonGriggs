@@ -1,9 +1,5 @@
 import {Outlet, useLoaderData} from 'react-router'
-import {
-  OG_IMAGE_HEIGHT,
-  OG_IMAGE_WIDTH,
-  PROD_OG_URL,
-} from '../../../../packages/constants/src'
+import {OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH, PROD_OG_URL} from '@repo/constants'
 
 import {Banner} from '~/components/Banner'
 import Header from '~/components/Header'
