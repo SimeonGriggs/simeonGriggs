@@ -18,19 +18,19 @@
   "dependencies": {
     "@repo/constants": "workspace:*",
     "@repo/sanity": "workspace:*",
-    "@sanity/code-input": "^7.3.14",
-    "@sanity/vision": "^6.20.0",
+    "@sanity/code-input": "^7.3.18",
+    "@sanity/vision": "^6.28.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "sanity": "^6.20.0",
-    "sanity-plugin-asset-source-unsplash": "^7.0.30",
-    "sanity-plugin-media": "^6.6.0",
+    "sanity": "^6.28.2",
+    "sanity-plugin-asset-source-unsplash": "^7.0.33",
+    "sanity-plugin-media": "^6.6.7",
     "sanity-plugin-tldraw": "^3.0.0",
-    "styled-components": "^6.6.0",
-    "tldraw": "^5.5.2"
+    "styled-components": "^6.7.0",
+    "tldraw": "^5.7.0"
   },
   "devDependencies": {
-    "@types/react": "^19.3.0",
-    "typescript": "^7.0.2"
+    "@types/react": "^19.3.4",
+    "typescript": "^7.1.2"
   }
 }
