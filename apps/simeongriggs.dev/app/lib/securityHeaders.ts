@@ -26,7 +26,12 @@ export function createNonce() {
 export function contentSecurityPolicy(nonce: string) {
   const directives = {
     'default-src': ["'self'"],
-    'script-src': ["'self'", `'nonce-${nonce}'`],
+    'script-src': [
+      "'self'",
+      `'nonce-${nonce}'`,
+      // Cloudflare Web Analytics, which Cloudflare adds to pages itself
+      'https://static.cloudflareinsights.com',
+    ],
     // React style attributes, the banner animation and tldraw need inline styles
     'style-src': ["'self'", "'unsafe-inline'"],
     'img-src': [
@@ -40,6 +45,7 @@ export function contentSecurityPolicy(nonce: string) {
     'connect-src': [
       "'self'",
       'https://cdn.tldraw.com',
+      'https://cloudflareinsights.com',
       // Draft previews in the Studio
       `https://${SANITY_PROJECT_ID}.api.sanity.io`,
     ],

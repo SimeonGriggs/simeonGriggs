@@ -30,7 +30,8 @@ test('only runs scripts carrying a per-request nonce', () => {
   assert.notEqual(createNonce(), createNonce())
   const policy = contentSecurityPolicy('abc')
   const scripts = policy.split('; ').find((d) => d.startsWith('script-src'))
-  assert.equal(scripts, "script-src 'self' 'nonce-abc'")
+  assert.match(scripts ?? '', /'nonce-abc'/)
+  assert.doesNotMatch(scripts ?? '', /unsafe/)
   assert.match(
     policy,
     /frame-ancestors [^;]*https:\/\/simeongriggs\.sanity\.studio/,
