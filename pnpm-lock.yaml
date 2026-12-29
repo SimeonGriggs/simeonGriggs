@@ -249,6 +249,12 @@ importers:
       '@sanity/image-url':
         specifier: ^2.2.0
         version: 2.2.0
+      '@sanity/preview-url-secret':
+        specifier: ^4.1.5
+        version: 4.1.5(@sanity/client@8.18.0)
+      '@sanity/visual-editing':
+        specifier: ^6.3.0
+        version: 6.3.0(@sanity/client@8.18.0)(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@7.1.2)
       '@tailwindcss/vite':
         specifier: ^4.3.5
         version: 4.3.5(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
@@ -276,6 +282,9 @@ importers:
       satori:
         specifier: 0.63.2
         version: 0.63.2
+      styled-components:
+        specifier: ^6.7.0
+        version: 6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       tldraw:
         specifier: ^5.7.0
         version: 5.7.0(@floating-ui/dom@1.8.1)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -4123,6 +4132,12 @@ packages:
       react: ^19.2.2
       sanity: ^6.28.2
 
+  '@sanity/visual-editing-csm@3.0.19':
+    resolution: {integrity: sha512-QfJhKpmjH1Ja8fLEN0OlBjwtGOpy5f4xMj5N0uClGT9xW+7SevIewFt55wPp9JpbAFH3GqmZHQ6vMEFfcnzbdQ==}
+    engines: {node: '>=20.19 <22 || >=22.12'}
+    peerDependencies:
+      '@sanity/client': ^7.26.2 || ^8.0.0
+
   '@sanity/visual-editing-types@2.1.1':
     resolution: {integrity: sha512-t/Aa2HclwUHzNY/CGeQMEVDb4Dc5izI7SwdqwTeSSMc+f0hRgAa2PG3PuBOmpyCta0GGMm7febk4FMWqF+iwaA==}
     engines: {node: '>=20.19 <22 || >=22.12'}
@@ -4131,6 +4146,30 @@ packages:
       '@sanity/types': '*'
     peerDependenciesMeta:
       '@sanity/types':
+        optional: true
+
+  '@sanity/visual-editing@6.3.0':
+    resolution: {integrity: sha512-3I+/FO32QfELu7KO2EdSDW9HGvB3wnWh09jj5nmP8PhlyEagEEuZiPmq9Rv0xb95xkas/J6Ie5G3Ief3YNZiQA==}
+    engines: {node: '>=22.12'}
+    peerDependencies:
+      '@sanity/client': ^7.28.0 || ^8.11.0
+      '@sveltejs/kit': '>= 2'
+      next: '>=16.0.0-0'
+      react: ^19.2
+      react-dom: ^19.2
+      react-router: '>= 7'
+      styled-components: ^6.1
+      svelte: '>= 4'
+    peerDependenciesMeta:
+      '@sanity/client':
+        optional: true
+      '@sveltejs/kit':
+        optional: true
+      next:
+        optional: true
+      react-router:
+        optional: true
+      svelte:
         optional: true
 
   '@sanity/workbench-cli@2.25.0':
@@ -12361,11 +12400,50 @@ snapshots:
       - styled-components
       - vitest
 
+  '@sanity/visual-editing-csm@3.0.19(@sanity/client@8.18.0)(@sanity/types@6.28.2(@types/react@19.3.4))(typescript@7.1.2)':
+    dependencies:
+      '@sanity/client': 8.18.0
+      '@sanity/visual-editing-types': 2.1.1(@sanity/client@8.18.0)(@sanity/types@6.28.2(@types/react@19.3.4))
+      valibot: 1.6.0(typescript@7.1.2)
+    transitivePeerDependencies:
+      - '@sanity/types'
+      - typescript
+
   '@sanity/visual-editing-types@2.1.1(@sanity/client@8.18.0)(@sanity/types@6.28.2(@types/react@19.3.4))':
     dependencies:
       '@sanity/client': 8.18.0
     optionalDependencies:
       '@sanity/types': 6.28.2(@types/react@19.3.4)
+
+  '@sanity/visual-editing@6.3.0(@sanity/client@8.18.0)(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@7.1.2)':
+    dependencies:
+      '@sanity/comlink': 4.1.2
+      '@sanity/icons': 5.4.1(react@19.3.1)
+      '@sanity/mutate': 0.18.4(xstate@5.33.5)
+      '@sanity/presentation-comlink': 2.2.6(@sanity/types@6.28.2(@types/react@19.3.4))
+      '@sanity/preview-url-secret': 4.1.5(@sanity/client@8.18.0)
+      '@sanity/types': 6.28.2(@types/react@19.3.4)
+      '@sanity/ui': 4.4.17(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
+      '@sanity/visual-editing-csm': 3.0.19(@sanity/client@8.18.0)(@sanity/types@6.28.2(@types/react@19.3.4))(typescript@7.1.2)
+      '@sanity/visual-editing-types': 2.1.1(@sanity/client@8.18.0)(@sanity/types@6.28.2(@types/react@19.3.4))
+      '@vercel/stega': 1.1.0
+      dequal: 2.0.3
+      lodash-es: 4.18.1
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+      react-is: 19.3.1
+      rxjs: 7.8.2
+      scroll-into-view-if-needed: 3.2.1
+      styled-components: 6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      xstate: 5.33.5
+    optionalDependencies:
+      '@sanity/client': 8.18.0
+      react-router: 8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+    transitivePeerDependencies:
+      - '@types/react'
+      - remix
+      - typescript
+      - vitest
 
   '@sanity/workbench-cli@2.25.0(@noble/hashes@2.5.1)(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21(supports-color@8.1.1))(@babel/runtime@7.29.20)(rolldown@1.6.0)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)))(@types/node@26.6.12)(@types/react@19.3.4)(esbuild@0.28.2)(immer@11.2.26)(jiti@2.7.0)(react@19.3.1)(tsx@4.23.16)(typescript@7.1.2)(use-sync-external-store@1.7.0(react@19.3.1))(xstate@5.33.5)(yaml@2.9.1)':
     dependencies:
