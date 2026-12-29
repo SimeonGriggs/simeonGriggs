@@ -12,6 +12,10 @@ out/
 
 # Generated files
 *.tsbuildinfo
+pnpm-lock.yaml
+worker-configuration.d.ts
+.react-router/
+.wrangler/
 .next/
 .turbo/
 

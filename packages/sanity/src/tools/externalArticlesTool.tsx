@@ -1,5 +1,14 @@
 import {useClient} from 'sanity'
-import {Box, Button, Card, Container, Flex, Heading, Stack, Text} from '@sanity/ui'
+import {
+  Box,
+  Button,
+  Card,
+  Container,
+  Flex,
+  Heading,
+  Stack,
+  Text,
+} from '@sanity/ui'
 import {useCallback, useMemo, useState} from 'react'
 import {RefreshIcon} from '@sanity/icons/Refresh'
 
@@ -34,7 +43,10 @@ function dateOnly(isoLike: string | undefined) {
   return d.toISOString().slice(0, 10)
 }
 
-function updatedIfAfter(published: string | undefined, updated: string | undefined) {
+function updatedIfAfter(
+  published: string | undefined,
+  updated: string | undefined,
+) {
   if (!published || !updated) return undefined
   const p = new Date(published)
   const u = new Date(updated)
@@ -77,7 +89,9 @@ async function getExistingDocsByUrl(
   )
 }
 
-function pickCanonicalIds(existing: {_id: string; url: string; _updatedAt: string}[]) {
+function pickCanonicalIds(
+  existing: {_id: string; url: string; _updatedAt: string}[],
+) {
   const byUrl = new Map<string, {_id: string; _updatedAt: string}>()
   const duplicates: string[] = []
 
@@ -89,7 +103,9 @@ function pickCanonicalIds(existing: {_id: string; url: string; _updatedAt: strin
     }
 
     // Keep the most recently updated doc as canonical; delete the rest
-    const keepThis = new Date(doc._updatedAt).getTime() > new Date(current._updatedAt).getTime()
+    const keepThis =
+      new Date(doc._updatedAt).getTime() >
+      new Date(current._updatedAt).getTime()
     if (keepThis) {
       duplicates.push(current._id)
       byUrl.set(doc.url, {_id: doc._id, _updatedAt: doc._updatedAt})
@@ -98,7 +114,9 @@ function pickCanonicalIds(existing: {_id: string; url: string; _updatedAt: strin
     }
   }
 
-  const canonical = new Map(Array.from(byUrl.entries()).map(([url, v]) => [url, v._id]))
+  const canonical = new Map(
+    Array.from(byUrl.entries()).map(([url, v]) => [url, v._id]),
+  )
   return {canonical, duplicates}
 }
 
@@ -107,7 +125,9 @@ async function fetchSanityQuery<T>(
   dataset: string,
   query: string,
 ) {
-  const url = new URL(`https://${projectId}.api.sanity.io/v2021-10-21/data/query/${dataset}`)
+  const url = new URL(
+    `https://${projectId}.api.sanity.io/v2021-10-21/data/query/${dataset}`,
+  )
   url.searchParams.set('query', query)
   const res = await fetch(url.toString(), {
     method: 'GET',
@@ -115,7 +135,9 @@ async function fetchSanityQuery<T>(
   })
   if (!res.ok) {
     const text = await res.text().catch(() => '')
-    throw new Error(`Sanity query failed (${res.status}): ${text.slice(0, 400)}`)
+    throw new Error(
+      `Sanity query failed (${res.status}): ${text.slice(0, 400)}`,
+    )
   }
   const json = (await res.json()) as {result: T}
   return json.result
@@ -131,11 +153,13 @@ async function fetchPlanetScaleFeed(authorName: string) {
   return entries
     .map((entry) => {
       const title = entry.querySelector('title')?.textContent?.trim() || ''
-      const url = entry.querySelector('link')?.getAttribute('href')?.trim() || ''
+      const url =
+        entry.querySelector('link')?.getAttribute('href')?.trim() || ''
       const published = entry.querySelector('published')?.textContent?.trim()
       const updated = entry.querySelector('updated')?.textContent?.trim()
       const summaryHtml = entry.querySelector('summary')?.textContent || ''
-      const author = entry.querySelector('author > name')?.textContent?.trim() || ''
+      const author =
+        entry.querySelector('author > name')?.textContent?.trim() || ''
 
       return {
         title,
@@ -199,35 +223,44 @@ function ExternalArticlesTool() {
     [client],
   )
 
-  const syncPlanetScale = useCallback(async (force?: boolean) => {
-    const feedEntries = await fetchPlanetScaleFeed(authorName)
-    const urls = feedEntries.map((e) => e.url)
-    const existing = force
-      ? pickCanonicalIds(await getExistingDocsByUrl(client, 'planetscale', urls))
-      : {canonical: await getExistingIdsByUrl(client, 'planetscale', urls), duplicates: []}
-    const docs: ExternalArticleDoc[] = []
+  const syncPlanetScale = useCallback(
+    async (force?: boolean) => {
+      const feedEntries = await fetchPlanetScaleFeed(authorName)
+      const urls = feedEntries.map((e) => e.url)
+      const existing = force
+        ? pickCanonicalIds(
+            await getExistingDocsByUrl(client, 'planetscale', urls),
+          )
+        : {
+            canonical: await getExistingIdsByUrl(client, 'planetscale', urls),
+            duplicates: [],
+          }
+      const docs: ExternalArticleDoc[] = []
 
-    for (const entry of feedEntries) {
-      const _id = existing.canonical.get(entry.url)
-      const updated = updatedIfAfter(entry.published, entry.updated)
-      docs.push({
-        _id,
-        _type: 'externalArticle',
-        unlisted: false,
-        source: 'planetscale',
-        title: entry.title,
-        url: entry.url,
-        summary: entry.summary,
-        published: entry.published,
-        updated,
-      })
-    }
+      for (const entry of feedEntries) {
+        const _id = existing.canonical.get(entry.url)
+        const updated = updatedIfAfter(entry.published, entry.updated)
+        docs.push({
+          _id,
+          _type: 'externalArticle',
+          unlisted: false,
+          source: 'planetscale',
+          title: entry.title,
+          url: entry.url,
+          summary: entry.summary,
+          published: entry.published,
+          updated,
+        })
+      }
 
-    return await writeDocs(docs, {deleteIds: existing.duplicates})
-  }, [authorName, client, writeDocs])
+      return await writeDocs(docs, {deleteIds: existing.duplicates})
+    },
+    [authorName, client, writeDocs],
+  )
 
-  const syncSanityGuides = useCallback(async (force?: boolean) => {
-    const query = `*[
+  const syncSanityGuides = useCallback(
+    async (force?: boolean) => {
+      const query = `*[
       _type == "contribution.guide"
       && defined(slug.current)
       && hidden != true
@@ -241,44 +274,52 @@ function ExternalArticlesTool() {
       "summary": description
     }`
 
-    const guides = await fetchSanityQuery<ExchangeGuide[]>(
-      '81pocpw8',
-      'production',
-      query,
-    )
+      const guides = await fetchSanityQuery<ExchangeGuide[]>(
+        '81pocpw8',
+        'production',
+        query,
+      )
 
-    const urls = guides
-      .map((g) => g.slug?.current)
-      .filter(Boolean)
-      .map((slug) => `https://www.sanity.io/guides/${slug}`)
-    const existing = force
-      ? pickCanonicalIds(await getExistingDocsByUrl(client, 'sanity_guides', urls))
-      : {canonical: await getExistingIdsByUrl(client, 'sanity_guides', urls), duplicates: []}
+      const urls = guides
+        .map((g) => g.slug?.current)
+        .filter(Boolean)
+        .map((slug) => `https://www.sanity.io/guides/${slug}`)
+      const existing = force
+        ? pickCanonicalIds(
+            await getExistingDocsByUrl(client, 'sanity_guides', urls),
+          )
+        : {
+            canonical: await getExistingIdsByUrl(client, 'sanity_guides', urls),
+            duplicates: [],
+          }
 
-    const docs: ExternalArticleDoc[] = []
-    for (const g of guides) {
-      const slug = g.slug?.current
-      const url = slug ? `https://www.sanity.io/guides/${slug}` : null
-      if (!g.title || !url) continue
-      const _id = existing.canonical.get(url)
-      docs.push({
-        _id,
-        _type: 'externalArticle',
-        unlisted: false,
-        source: 'sanity_guides',
-        title: g.title,
-        url,
-        summary: g.summary ?? undefined,
-        published: dateOnly(g.published ?? undefined),
-        updated: dateOnly(g.updated ?? undefined),
-      })
-    }
+      const docs: ExternalArticleDoc[] = []
+      for (const g of guides) {
+        const slug = g.slug?.current
+        const url = slug ? `https://www.sanity.io/guides/${slug}` : null
+        if (!g.title || !url) continue
+        const _id = existing.canonical.get(url)
+        docs.push({
+          _id,
+          _type: 'externalArticle',
+          unlisted: false,
+          source: 'sanity_guides',
+          title: g.title,
+          url,
+          summary: g.summary ?? undefined,
+          published: dateOnly(g.published ?? undefined),
+          updated: dateOnly(g.updated ?? undefined),
+        })
+      }
 
-    return await writeDocs(docs, {deleteIds: existing.duplicates})
-  }, [client, userIds.exchange, writeDocs])
+      return await writeDocs(docs, {deleteIds: existing.duplicates})
+    },
+    [client, userIds.exchange, writeDocs],
+  )
 
-  const syncSanityLearn = useCallback(async (force?: boolean) => {
-    const query = `*[_type == "course" && "${userIds.learn}" in authors[]._ref]{
+  const syncSanityLearn = useCallback(
+    async (force?: boolean) => {
+      const query = `*[_type == "course" && "${userIds.learn}" in authors[]._ref]{
       _id,
       title,
       slug,
@@ -286,40 +327,47 @@ function ExternalArticlesTool() {
       "published": _createdAt
     }`
 
-    const courses = await fetchSanityQuery<LearnCourse[]>(
-      '3do82whm',
-      'next',
-      query,
-    )
+      const courses = await fetchSanityQuery<LearnCourse[]>(
+        '3do82whm',
+        'next',
+        query,
+      )
 
-    const urls = courses
-      .map((c) => c.slug?.current)
-      .filter(Boolean)
-      .map((slug) => `https://www.sanity.io/learn/course/${slug}`)
-    const existing = force
-      ? pickCanonicalIds(await getExistingDocsByUrl(client, 'sanity_learn', urls))
-      : {canonical: await getExistingIdsByUrl(client, 'sanity_learn', urls), duplicates: []}
+      const urls = courses
+        .map((c) => c.slug?.current)
+        .filter(Boolean)
+        .map((slug) => `https://www.sanity.io/learn/course/${slug}`)
+      const existing = force
+        ? pickCanonicalIds(
+            await getExistingDocsByUrl(client, 'sanity_learn', urls),
+          )
+        : {
+            canonical: await getExistingIdsByUrl(client, 'sanity_learn', urls),
+            duplicates: [],
+          }
 
-    const docs: ExternalArticleDoc[] = []
-    for (const c of courses) {
-      const slug = c.slug?.current
-      const url = slug ? `https://www.sanity.io/learn/course/${slug}` : null
-      if (!c.title || !url) continue
-      const _id = existing.canonical.get(url)
-      docs.push({
-        _id,
-        _type: 'externalArticle',
-        unlisted: false,
-        source: 'sanity_learn',
-        title: c.title,
-        url,
-        summary: c.summary ?? undefined,
-        published: dateOnly(c.published ?? undefined),
-      })
-    }
+      const docs: ExternalArticleDoc[] = []
+      for (const c of courses) {
+        const slug = c.slug?.current
+        const url = slug ? `https://www.sanity.io/learn/course/${slug}` : null
+        if (!c.title || !url) continue
+        const _id = existing.canonical.get(url)
+        docs.push({
+          _id,
+          _type: 'externalArticle',
+          unlisted: false,
+          source: 'sanity_learn',
+          title: c.title,
+          url,
+          summary: c.summary ?? undefined,
+          published: dateOnly(c.published ?? undefined),
+        })
+      }
 
-    return await writeDocs(docs, {deleteIds: existing.duplicates})
-  }, [client, userIds.learn, writeDocs])
+      return await writeDocs(docs, {deleteIds: existing.duplicates})
+    },
+    [client, userIds.learn, writeDocs],
+  )
 
   const run = useCallback(
     async (which: Source | 'all', opts?: {force?: boolean}) => {
@@ -453,4 +501,3 @@ export const externalArticlesTool = {
   component: ExternalArticlesTool,
   icon: RefreshIcon,
 }
-

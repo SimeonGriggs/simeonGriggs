@@ -18,7 +18,7 @@ export default function TableOfContents(props: TableOfContentsProps) {
         {headings.map((heading) => (
           <li
             key={heading.id}
-            className="flex items-start gap-4 text-balance text-sm/6 text-gray-700 dark:text-blue-100"
+            className="flex items-start gap-4 text-sm/6 text-balance text-gray-700 dark:text-blue-100"
           >
             <Link to={`#${heading.id}`}>{heading.title}</Link>
           </li>
