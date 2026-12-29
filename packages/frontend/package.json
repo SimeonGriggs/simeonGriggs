@@ -4,6 +4,9 @@
   "exports": {
     ".": "./src/index.ts"
   },
+  "scripts": {
+    "typecheck": "tsc"
+  },
   "dependencies": {
     "@heroicons/react": "^2.2.0",
     "@portabletext/react": "^8.0.3",

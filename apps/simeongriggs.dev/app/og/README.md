@@ -1,6 +1,6 @@
 # Cloudflare OG rendering
 
-`/api/og?id=<published-document-id>&updatedAt=<revision>` returns a 1200×630 PNG. Without an ID it renders a default card. Unknown documents return 404; malformed IDs and drafts return 400. Images are cached for one hour in browsers and one day at Cloudflare's edge. Metadata and the Studio preview point to this website route.
+`/api/og?id=<published-document-id>&updatedAt=<revision>` returns a 1200×630 PNG. Without an ID it renders a default card. Unknown documents return 404; malformed IDs and drafts return 400. Images are cached for one hour in browsers and one day at Cloudflare's edge. The edge cache key is the document ID and its stored `_updatedAt`, so other query parameters, including `updatedAt`, never cause a new render; `updatedAt` only gives browsers and social networks a fresh URL. Metadata and the Studio preview point to this website route.
 
 Satori produces SVG, and resvg turns it into PNG. Layout, HarfBuzz, HarfBuzz's callback wrappers, and resvg are imported as compiled Wasm modules through the Cloudflare Vite plugin. The renderer never compiles Wasm bytes in a request. The fonts are bundled static assets, accessed through the ASSETS binding.
 

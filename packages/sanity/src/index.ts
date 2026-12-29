@@ -16,6 +16,8 @@ import {schemaTypes} from './schema'
 import {defaultDocumentNode, structure} from './structure'
 import {externalArticlesTool} from './tools/externalArticlesTool'
 
+const PREVIEW_ORIGIN = (isDev ? LOCAL_URL : SITE_URL).origin
+
 export default defineConfig({
   name: 'simeonGriggs',
   title: 'simeonGriggs.dev',
@@ -29,11 +31,10 @@ export default defineConfig({
     presentationTool({
       resolve,
       previewUrl: {
+        // Without this, Presentation loads Studio's own domain instead of the site
+        initial: PREVIEW_ORIGIN,
         previewMode: {
-          enable: new URL(
-            `/resource/preview`,
-            isDev ? LOCAL_URL : SITE_URL,
-          ).toString(),
+          enable: new URL(`/resource/preview`, PREVIEW_ORIGIN).toString(),
         },
       },
     }),
