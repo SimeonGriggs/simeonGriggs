@@ -14,3 +14,16 @@ allowBuilds:
   esbuild: true
   utf-8-validate: false
   workerd: true
+# The tldraw and YouTube plugins still declare Sanity 5 as their peer. tldraw
+# works on Sanity 7 as it is. The YouTube plugin needs newer releases of two of
+# its own dependencies, and a patch because Sanity 7 moved the Preview component.
+# Remove these once both plugins publish a release that supports Sanity 7.
+overrides:
+  'sanity-plugin-youtube-documents>@sanity/studio-secrets': 5.0.3
+  'sanity-plugin-youtube-documents>sanity-plugin-utils': ^3.0.3
+patchedDependencies:
+  sanity-plugin-youtube-documents@2.0.1: patches/sanity-plugin-youtube-documents@2.0.1.patch
+peerDependencyRules:
+  allowedVersions:
+    'sanity-plugin-tldraw>sanity': '7'
+    'sanity-plugin-youtube-documents>sanity': '7'

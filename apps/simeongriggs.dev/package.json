@@ -50,7 +50,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "clsx": "^2.1.1",
-    "groq": "^6.28.2",
+    "groq": "^7.1.0",
     "pngjs": "^7.0.0",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.16",
