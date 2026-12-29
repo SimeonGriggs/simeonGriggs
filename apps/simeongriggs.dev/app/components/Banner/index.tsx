@@ -67,7 +67,7 @@ export function Banner() {
   return (
     <>
       {/* No-nonsense mobile image */}
-      <Mobile isHome={isHome} bannerImage={bannerImage} alt={alt} />
+      <Mobile bannerImage={bannerImage} alt={alt} />
 
       {/* All-nonsense image on desktop */}
       <Desktop
