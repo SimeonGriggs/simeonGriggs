@@ -17,7 +17,6 @@ type Source = 'planetscale' | 'sanity_guides' | 'sanity_learn'
 type ExternalArticleDoc = {
   _id?: string
   _type: 'externalArticle'
-  unlisted?: boolean
   source: Source
   title: string
   url: string
@@ -192,7 +191,13 @@ type LearnCourse = {
 }
 
 function ExternalArticlesTool() {
-  const client = useClient({apiVersion: '2023-10-01'})
+  const studioClient = useClient({apiVersion: '2023-10-01'})
+  // Otherwise a draft counts as a duplicate of its own published article, and
+  // a force sync could delete the published one
+  const client = useMemo(
+    () => studioClient.withConfig({perspective: 'published'}),
+    [studioClient],
+  )
   const [busy, setBusy] = useState<null | Source | 'all'>(null)
   const [log, setLog] = useState<string[]>([])
 
@@ -214,7 +219,8 @@ function ExternalArticlesTool() {
           const {_id, ...rest} = doc
           tx.patch(_id, (p) => p.set(rest))
         } else {
-          tx.create(doc)
+          // Only new articles, so a sync never relists one that was unlisted
+          tx.create({...doc, unlisted: false})
         }
       }
       await tx.commit({autoGenerateArrayKeys: true})
@@ -243,7 +249,6 @@ function ExternalArticlesTool() {
         docs.push({
           _id,
           _type: 'externalArticle',
-          unlisted: false,
           source: 'planetscale',
           title: entry.title,
           url: entry.url,
@@ -302,7 +307,6 @@ function ExternalArticlesTool() {
         docs.push({
           _id,
           _type: 'externalArticle',
-          unlisted: false,
           source: 'sanity_guides',
           title: g.title,
           url,
@@ -355,7 +359,6 @@ function ExternalArticlesTool() {
         docs.push({
           _id,
           _type: 'externalArticle',
-          unlisted: false,
           source: 'sanity_learn',
           title: c.title,
           url,
