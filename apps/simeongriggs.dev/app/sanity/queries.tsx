@@ -1,6 +1,6 @@
 import groq from 'groq'
 
-export const SANITY_IMAGE_OBJECT_STUB_ASSET = groq`
+const SANITY_IMAGE_OBJECT_STUB_ASSET = groq`
   _id,
   _type,
   altText,
@@ -79,25 +79,6 @@ export const ARTICLE_QUERY = groq`*[_type == "article" && slug.current == $slug]
     }
   }`
 
-export const TALK_PROJECTION = groq`
-  _id,
-  _type,
-  title,
-  slug,
-  event,
-  eventDate,
-  location,
-  link,
-  video {
-    title,
-    url
-  },
-  "summary": pt::text(content),
-  image { ${SANITY_IMAGE_OBJECT_STUB} }
-`
-
-export const TALK_QUERY = groq`*[_type == "talk" && slug.current == $slug]{ ${TALK_PROJECTION} }`
-
 export const HOME_QUERY = groq`
   *[_type in ["article", "externalArticle", "talk", "youTubeVideo"] && unlisted != true]|order(published desc){
     _id,
@@ -133,37 +114,3 @@ export const HOME_QUERY = groq`
       "link": "https://www.youtube.com/watch?v=" + id
     }
 }`
-
-export const EXCHANGE_QUERY = groq`
-  *[
-    _type == "contribution.guide" 
-    && defined(slug.current)
-    && hidden != true
-    && $userId in authors[]._ref 
-  ]|order(publishedAt desc) {
-  _id,
-  _type,
-  title,
-  slug,
-  "published": publishedAt,
-  "updated": _updatedAt,
-  "summary": description
-}`
-
-export const exchangeParams = {
-  userId: `e-cfe6c944570e1d29a8a0a8722108c4af`,
-}
-
-export const LEARN_QUERY = groq`
-*[_type == "course" && $userId in authors[]._ref]{
-  _id,
-  _type,
-  title,
-  slug,
-  "summary": description,
-  "published": _createdAt
-}`
-
-export const learnParams = {
-  userId: `ee20547b-3a51-4515-b4d4-dd7461928291`,
-}

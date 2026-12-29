@@ -14,7 +14,7 @@ export function sortArticles(allArticles: CombinedStubs) {
   const firstBlogPostIndex = sortedArticles.findIndex(
     (article) => article._type === `article`,
   )
-  if (firstBlogPostIndex !== 0) {
+  if (firstBlogPostIndex > 0) {
     const firstBlogPost = sortedArticles[firstBlogPostIndex]
     sortedArticles.splice(firstBlogPostIndex, 1)
     sortedArticles.unshift(firstBlogPost)
