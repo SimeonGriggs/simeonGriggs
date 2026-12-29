@@ -12,7 +12,6 @@
     "@sanity/color": "^3.0.9",
     "@sanity/icons": "^5.2.3",
     "@sanity/image-url": "^2.1.1",
-    "@sanity/orderable-document-list": "^2.0.28",
     "@sanity/ui": "^4.4.10",
     "@sanity/vision": "^6.20.0",
     "clsx": "^2.1.1",

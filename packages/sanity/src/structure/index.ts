@@ -2,7 +2,6 @@ import type {
   DefaultDocumentNodeResolver,
   StructureResolver,
 } from 'sanity/structure'
-import {orderableDocumentListDeskItem} from '@sanity/orderable-document-list'
 
 import {og} from './og'
 import HeroIcon from '../components/HeroIcon'
@@ -16,14 +15,6 @@ export const structure: StructureResolver = (S, context) => {
       .title('Videos')
       .icon(() => HeroIcon({icon: 'youtube'})),
     S.documentTypeListItem('siteMeta').title('Site Meta'),
-    S.divider(),
-    orderableDocumentListDeskItem({
-      type: 'playbook',
-      title: 'Playbooks',
-      icon: () => HeroIcon({icon: 'playbook'}),
-      S,
-      context,
-    }),
     S.divider(),
     S.documentTypeListItem('tailwind').title('Tailwind'),
   ]
