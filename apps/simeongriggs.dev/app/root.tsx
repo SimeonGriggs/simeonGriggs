@@ -16,7 +16,6 @@ import {themePreferenceCookie} from '~/cookies'
 import {getEnv} from '~/env.server'
 import {resolveSanityConfig} from '~/sanity/resolveSanityConfig'
 import {getBodyClassNames} from '~/lib/getBodyClassNames'
-import {getDomainUrl} from '~/lib/getDomainUrl'
 
 export const handle = {id: `root`}
 
@@ -56,14 +55,11 @@ export const loader = async ({request, context}: LoaderFunctionArgs) => {
   return {
     themePreference: themePreference || 'light',
     sanity: resolveSanityConfig(getEnv(context)),
-    requestInfo: {
-      origin: getDomainUrl(request),
-    },
   }
 }
 
 export default function App() {
-  const {themePreference, requestInfo} = useLoaderData<typeof loader>()
+  const {themePreference} = useLoaderData<typeof loader>()
 
   const bodyClassNames = getBodyClassNames(themePreference)
 
@@ -77,7 +73,7 @@ export default function App() {
         <meta name="theme-color" content="#2522fc" />
         <meta name="color-scheme" content={themePreference} />
         <meta name="type" content="website" />
-        <CanonicalLink origin={requestInfo.origin} />
+        <CanonicalLink />
       </head>
       <body className={bodyClassNames}>
         <Outlet />
