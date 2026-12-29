@@ -3,9 +3,9 @@
   "private": true,
   "scripts": {
     "dev": "pnpm -r --parallel dev",
-    "lint": "pnpm dlx oxlint@latest --fix",
+    "lint": "oxlint --fix",
     "format": "prettier --write .",
-    "typecheck": "pnpm -r typecheck",
+    "typecheck": "pnpm -r typecheck && tsc -p apps/functions",
     "syncpack:list": "syncpack list",
     "syncpack:lint": "syncpack lint",
     "syncpack:fix": "syncpack fix",
@@ -21,6 +21,8 @@
     "@sanity/blueprints": "^0.30.0",
     "@sanity/client": "^8.18.0",
     "@sanity/functions": "1.10.1",
-    "syncpack": "15.3.3"
+    "oxlint": "1.100.0",
+    "syncpack": "15.3.3",
+    "typescript": "^7.1.2"
   }
 }

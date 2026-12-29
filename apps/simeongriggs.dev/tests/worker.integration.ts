@@ -1,0 +1,130 @@
+import assert from 'node:assert/strict'
+import {after, before, mock, test} from 'node:test'
+import {PNG} from 'pngjs'
+import {createTestHarness} from 'wrangler'
+
+import {article, home, siteMeta} from './fixtures'
+
+/**
+ * Runs the production build in the Workers runtime, with Sanity replaced by
+ * fixtures. Needs no network access or credentials, but run `build` first.
+ */
+const server = createTestHarness({
+  workers: [
+    {
+      configPath: new URL('../build/server/wrangler.json', import.meta.url),
+      vars: {
+        VITE_SANITY_PROJECT_ID: 'testproject',
+        VITE_SANITY_DATASET: 'test',
+      },
+    },
+  ],
+})
+
+/** Answers a query the way Sanity would, or undefined if it isn't mocked. */
+function answerQuery(url: URL) {
+  const query = url.searchParams.get('query') ?? ''
+  const param = (name: string) =>
+    JSON.parse(url.searchParams.get(`$${name}`) ?? 'null')
+
+  if (query.includes('_id == "siteMeta"')) return siteMeta
+  if (query.includes('"externalArticle"')) return home
+  if (query.includes('slug.current == $slug')) {
+    return param('slug') === article.slug.current ? article : null
+  }
+  if (query.includes('_id == $id')) {
+    return param('id') === article._id ? {...article, image: null} : null
+  }
+  return undefined
+}
+
+before(async () => {
+  // The harness sends the Worker's outbound requests through Node's fetch.
+  mock.method(
+    globalThis,
+    'fetch',
+    async (input: RequestInfo, init?: RequestInit) => {
+      const {method, url} = new Request(input, init)
+      const result = new URL(url).hostname.endsWith('.sanity.io')
+        ? answerQuery(new URL(url))
+        : undefined
+      if (result === undefined) {
+        throw new Error(`Unexpected request: ${method} ${url}`)
+      }
+      return Response.json({result, ms: 1})
+    },
+  )
+  await server.listen()
+})
+
+after(() => server.close())
+
+test('home page lists every kind of content', async () => {
+  const response = await server.fetch('/')
+  assert.equal(response.status, 200)
+  const html = await response.text()
+  for (const {title} of home) assert.ok(html.includes(title), title)
+  assert.ok(html.includes(`href="/${article.slug.current}"`))
+  assert.match(html, /<title>Test site \| A site for tests<\/title>/)
+})
+
+test('article page renders its content and sharing metadata', async () => {
+  const response = await server.fetch(`/${article.slug.current}`)
+  assert.equal(response.status, 200)
+  const html = await response.text()
+  assert.match(html, /<title>First article \| Test site<\/title>/)
+  assert.match(html, /<h1[^>]*>First article<\/h1>/)
+  assert.match(html, /id="s-heading"/)
+  assert.ok(html.includes('Body of the first article'))
+  assert.match(
+    html,
+    /property="og:image" content="[^"]*\/api\/og\?id=article-1/,
+  )
+})
+
+test('unknown slugs return a 404', async () => {
+  assert.equal((await server.fetch('/no-such-article')).status, 404)
+})
+
+test('feed contains articles only, linked to the public site', async () => {
+  const response = await server.fetch('/feed.xml')
+  assert.equal(response.status, 200)
+  assert.match(response.headers.get('content-type') ?? '', /xml/)
+  const xml = await response.text()
+  assert.equal(xml.match(/<item>/g)?.length, 1)
+  assert.ok(xml.includes('First article'))
+  assert.ok(xml.includes('https://example.com/first-article'))
+})
+
+test('theme toggle is remembered and flips each time', async () => {
+  const toggle = async (cookie = '') => {
+    const response = await server.fetch('/resource/toggle-theme', {
+      method: 'POST',
+      headers: {cookie},
+    })
+    const {themePreference} = (await response.json()) as {
+      themePreference: string
+    }
+    const setCookie = response.headers.get('set-cookie') ?? ''
+    return {themePreference, cookie: setCookie.split(';')[0]}
+  }
+  const first = await toggle()
+  assert.equal(first.themePreference, 'dark')
+  const page = await server.fetch('/', {headers: {cookie: first.cookie}})
+  assert.match(await page.text(), /<body class="[^"]*\bdark /)
+  assert.equal((await toggle(first.cookie)).themePreference, 'light')
+})
+
+test('social image renders the article as a 1200x630 PNG', async () => {
+  const response = await server.fetch(`/api/og?id=${article._id}`)
+  assert.equal(response.status, 200)
+  assert.equal(response.headers.get('content-type'), 'image/png')
+  const png = PNG.sync.read(Buffer.from(await response.arrayBuffer()))
+  assert.deepEqual([png.width, png.height], [1200, 630])
+})
+
+test('social image rejects drafts and unknown documents', async () => {
+  assert.equal((await server.fetch('/api/og?id=drafts.article-1')).status, 400)
+  assert.equal((await server.fetch('/api/og?id=../private')).status, 400)
+  assert.equal((await server.fetch('/api/og?id=missing')).status, 404)
+})
