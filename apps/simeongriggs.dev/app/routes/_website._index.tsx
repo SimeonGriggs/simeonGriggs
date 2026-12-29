@@ -5,21 +5,12 @@ import {useRootLoaderData} from '~/hooks/useRootLoaderData'
 import {sortArticles} from '~/lib/sortArticles'
 import {getSanityClient} from '~/sanity/client.server'
 import {HOME_QUERY} from '~/sanity/queries'
-import styles from '@repo/tailwind/app.css?url'
-import type {CombinedStubs} from '~/types/stubs'
-import {combinedStubsZ} from '~/types/stubs'
+import {parseCombinedStubs} from '~/types/stubs'
 import {components, Heading} from '@repo/frontend'
 import {PortableText} from '@portabletext/react'
 import type {Route} from './+types/_website._index'
 
 export const handle = {id: `home`}
-
-export const links: Route.LinksFunction = () => {
-  return [
-    {rel: 'preload', href: styles, as: 'style'},
-    {rel: 'stylesheet', href: styles},
-  ]
-}
 
 export const loader = async ({request, context}: Route.LoaderArgs) => {
   const query = HOME_QUERY
@@ -27,9 +18,7 @@ export const loader = async ({request, context}: Route.LoaderArgs) => {
 
   const data = await getSanityClient(context)
     .fetch(query, params)
-    .then((result) => {
-      return combinedStubsZ.parse(result)
-    })
+    .then((result) => parseCombinedStubs(result))
 
   return {data}
 }

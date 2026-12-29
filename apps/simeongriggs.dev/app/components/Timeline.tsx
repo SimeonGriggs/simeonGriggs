@@ -115,11 +115,13 @@ function Video({
   return (
     <article className="relative w-full min-w-0 overflow-hidden rounded-tl-lg rounded-tr-4xl rounded-b-lg bg-white shadow-md ring-1 shadow-black/5 ring-black/5 dark:bg-blue-900">
       <div className="relative isolate flex aspect-[16/9] w-full flex-col justify-end overflow-hidden">
-        <img
-          alt=""
-          src={article.thumbnailUrl}
-          className="absolute inset-0 -z-10 size-full object-cover"
-        />
+        {article.thumbnailUrl ? (
+          <img
+            alt=""
+            src={article.thumbnailUrl}
+            className="absolute inset-0 -z-10 size-full object-cover"
+          />
+        ) : null}
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-blue-600 via-blue-600/40" />
         <div className="absolute inset-0 -z-10 rounded-r-2xl ring-1 ring-blue-700/10 ring-inset" />
 
@@ -169,17 +171,17 @@ function Talk({article}: {article: TalkStub}) {
     _id: article._id,
     _type: 'youTubeVideo' as const,
     title: [article.title, article.event].filter(Boolean).join(' @ ') || '',
-    summary: article.summary || '',
-    published: article.published || '',
-    link: article.link || '',
-    duration: '', // Talk doesn't have duration, so we'll use empty string
+    summary: article.summary,
+    published: article.published,
+    link: article.link,
+    duration: null, // Talks don't have a duration
     thumbnailUrl: article.image
       ? urlFor(article.image, sanity)
           .width(1920)
           .height(1080)
           .auto('format')
-          .url() || ''
-      : '',
+          .url()
+      : null,
   }
 
   return <Video article={videoProps} pillText="Talk" />

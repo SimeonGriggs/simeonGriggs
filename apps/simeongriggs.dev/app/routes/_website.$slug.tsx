@@ -1,4 +1,4 @@
-import type {LinksFunction, MetaFunction} from 'react-router'
+import type {MetaFunction} from 'react-router'
 import {useLoaderData} from 'react-router'
 import {
   OG_IMAGE_HEIGHT,
@@ -10,19 +10,11 @@ import Article from '~/components/Article'
 import type {loader as layoutLoader} from '~/routes/_website'
 import {getSanityClient} from '~/sanity/client.server'
 import {ARTICLE_QUERY} from '~/sanity/queries'
-import styles from '@repo/tailwind/app.css?url'
 import type {Article as ArticleType} from '~/types/article'
 import {articleZ} from '~/types/article'
 import type {Route} from './+types/_website.$slug'
 
 export const handle = {id: `article`}
-
-export const links: LinksFunction = () => {
-  return [
-    {rel: 'preload', href: styles, as: 'style'},
-    {rel: 'stylesheet', href: styles},
-  ]
-}
 
 export const meta: MetaFunction<
   typeof loader,
