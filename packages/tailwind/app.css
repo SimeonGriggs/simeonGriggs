@@ -1,7 +1,18 @@
 @import 'tailwindcss';
-@source "../apps/";
-@source "../frontend/";
-@custom-variant dark (&:where(.dark, .dark *));
+@source '../apps/';
+@source '../frontend/';
+/* The visitor's choice if they made one, otherwise their system setting */
+@custom-variant dark {
+  &:where(.dark, .dark *) {
+    @slot;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    &:where(.system, .system *) {
+      @slot;
+    }
+  }
+}
 
 body {
   -webkit-font-smoothing: antialiased;
@@ -218,7 +229,7 @@ a {
 
 @layer components {
   .button {
-    @apply inline-flex scale-100 cursor-pointer items-center justify-center whitespace-nowrap border-0 bg-blue-500 p-6 text-center font-mono text-base leading-none text-white no-underline transition-all duration-200;
+    @apply inline-flex scale-100 cursor-pointer items-center justify-center border-0 bg-blue-500 p-6 text-center font-mono text-base leading-none whitespace-nowrap text-white no-underline transition-all duration-200;
   }
 
   .button:hover {
@@ -239,6 +250,12 @@ a {
     animation-iteration-count: infinite; /* Never stop waving :) */
     transform-origin: 70% 70%; /* Pivot around the bottom-left palm */
     display: inline-block;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wave {
+      animation: none;
+    }
   }
 
   @keyframes wave-animation {

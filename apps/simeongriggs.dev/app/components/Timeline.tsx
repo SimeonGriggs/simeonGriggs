@@ -301,7 +301,7 @@ function Tabs({tabs, current, onChange}: TabsProps) {
                   'border-b-2 px-1 py-4 text-sm font-medium whitespace-nowrap',
                 )}
               >
-                <Subheading>{TAB_TITLES[tab] ?? tab}</Subheading>
+                <Subheading as="span">{TAB_TITLES[tab] ?? tab}</Subheading>
               </button>
             ))}
           </nav>

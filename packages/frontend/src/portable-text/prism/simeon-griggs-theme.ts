@@ -31,7 +31,7 @@ export const simeonGriggsTheme: PrismTheme = {
     {
       types: ['comment'],
       style: {
-        color: clsx('var(--color-blue-300)'),
+        color: clsx('var(--color-blue-200)'),
         fontStyle: 'italic',
       },
     },

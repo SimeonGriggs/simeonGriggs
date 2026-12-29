@@ -54,7 +54,7 @@ export const loader = async ({request, context}: LoaderFunctionArgs) => {
     .parse(cookie.themePreference)
 
   return {
-    themePreference: themePreference || 'light',
+    themePreference: themePreference ?? ('system' as const),
     sanity: resolveSanityConfig(getEnv(context)),
     requestInfo: {
       origin: getDomainUrl(request),
@@ -68,14 +68,22 @@ export default function App() {
   const bodyClassNames = getBodyClassNames(themePreference)
 
   return (
-    <html lang="en" className="scroll-pt-12 overflow-auto scroll-smooth">
+    <html
+      lang="en"
+      className="scroll-pt-12 overflow-auto motion-safe:scroll-smooth"
+    >
       <head>
         <Meta />
         <Links />
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta name="theme-color" content="#2522fc" />
-        <meta name="color-scheme" content={themePreference} />
+        <meta
+          name="color-scheme"
+          content={
+            themePreference === 'system' ? 'light dark' : themePreference
+          }
+        />
         <meta name="type" content="website" />
         <CanonicalLink origin={requestInfo.origin} />
       </head>
