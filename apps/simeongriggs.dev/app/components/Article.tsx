@@ -15,7 +15,7 @@ export default function Article(props: ArticleProps) {
     props.article
 
   return (
-    <div className="lg:grid-cols-16 grid grid-cols-1 gap-12 px-4 pb-32 md:mt-0 md:grid-cols-12 md:gap-0 md:px-0">
+    <div className="grid grid-cols-1 gap-12 px-4 pb-32 md:mt-0 md:grid-cols-12 md:gap-0 md:px-0 lg:grid-cols-16">
       <div className="grid-col-1 grid pt-48 md:col-span-8 md:col-start-3 md:py-24 lg:col-span-8 lg:col-start-5">
         {title ? (
           <Heading as="h1" className="mt-2">
@@ -32,7 +32,7 @@ export default function Article(props: ArticleProps) {
         ) : null}
       </div>
 
-      <div className="md:col-span-6 md:col-start-6 md:row-start-2 lg:col-span-7 lg:col-start-9">
+      <div className="wrap-break-word md:col-span-6 md:col-start-6 md:row-start-2 lg:col-span-7 lg:col-start-9">
         {published ? (
           <div className="mb-2">
             <Published updated={updated ?? undefined} published={published} />

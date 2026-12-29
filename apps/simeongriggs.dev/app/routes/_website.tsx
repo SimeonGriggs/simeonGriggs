@@ -73,7 +73,9 @@ export default function Website() {
     <>
       {siteMeta?.title ? <Header title={siteMeta.title} /> : null}
       <Banner />
-      <Outlet />
+      <main id="content" tabIndex={-1} className="outline-none">
+        <Outlet />
+      </main>
       <ScrollRestoration />
     </>
   )

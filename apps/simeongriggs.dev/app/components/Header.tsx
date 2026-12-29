@@ -17,7 +17,13 @@ const Header = (props: HeaderProps) => {
 
   return (
     <header className={menuClasses}>
-      <div className="flex items-center justify-center border-l-2 border-r-2 border-blue-500 bg-blue-500 px-3 py-2 font-mono text-white md:w-full md:flex-col md:border-none md:py-8">
+      <a
+        href="#content"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-0 focus:left-0 focus:z-10 focus:bg-white focus:px-3 focus:py-2 focus:whitespace-nowrap focus:text-blue-500"
+      >
+        Skip to content
+      </a>
+      <div className="flex items-center justify-center border-r-2 border-l-2 border-blue-500 bg-blue-500 px-3 py-2 font-mono text-white md:w-full md:flex-col md:border-none md:py-8">
         <Link
           to="/"
           className="md:text-vertical flex items-center justify-center hover:bg-blue-950"
@@ -25,13 +31,13 @@ const Header = (props: HeaderProps) => {
           {title}
         </Link>
 
-        <div className="md:border-t-none mx-3 w-12 border-t border-white md:mx-0 md:my-4 md:h-16 md:w-auto md:border-l lg:h-24" />
+        <div className="md:border-t-none mx-3 w-12 border-t border-white max-[380px]:mx-1.5 max-[380px]:w-2 md:mx-0 md:my-4 md:h-16 md:w-auto md:border-l lg:h-24" />
 
-        <div className="flex space-x-3 md:flex-col md:space-x-0 md:space-y-3">
+        <div className="flex space-x-3 md:flex-col md:space-y-3 md:space-x-0">
           <a
             className={buttonClasses}
             href="https://x.com/simeonGriggs/"
-            target="blank"
+            target="_blank"
             rel="noopener noreferrer"
           >
             <X className="w-full" />
@@ -40,7 +46,7 @@ const Header = (props: HeaderProps) => {
           <a
             className={buttonClasses}
             href="https://github.com/SimeonGriggs/"
-            target="blank"
+            target="_blank"
             rel="noopener noreferrer"
           >
             <GitHub className="w-full" />
@@ -49,7 +55,7 @@ const Header = (props: HeaderProps) => {
           <a
             className={buttonClasses}
             href="https://www.youtube.com/@simeonGriggs/"
-            target="blank"
+            target="_blank"
             rel="noopener noreferrer"
           >
             <YouTube className="w-full" />

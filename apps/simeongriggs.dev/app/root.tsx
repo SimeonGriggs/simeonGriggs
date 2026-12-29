@@ -62,7 +62,7 @@ export const loader = async ({request, context}: LoaderFunctionArgs) => {
 
   return {
     preview: Boolean(await getPreviewPerspective(request, context)),
-    themePreference: themePreference || 'light',
+    themePreference: themePreference ?? ('system' as const),
     sanity: resolveSanityConfig(getEnv(context)),
   }
 }
@@ -70,17 +70,25 @@ export const loader = async ({request, context}: LoaderFunctionArgs) => {
 export function Layout({children}: {children: ReactNode}) {
   // Missing when the root loader itself failed, so nothing here can rely on it
   const data = useRouteLoaderData<typeof loader>('root')
-  const themePreference = data?.themePreference ?? 'light'
+  const themePreference = data?.themePreference ?? 'system'
 
   return (
-    <html lang="en" className="scroll-pt-12 overflow-auto scroll-smooth">
+    <html
+      lang="en"
+      className="scroll-pt-12 overflow-auto motion-safe:scroll-smooth"
+    >
       <head>
         <Meta />
         <Links />
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta name="theme-color" content="#2522fc" />
-        <meta name="color-scheme" content={themePreference} />
+        <meta
+          name="color-scheme"
+          content={
+            themePreference === 'system' ? 'light dark' : themePreference
+          }
+        />
         <meta name="type" content="website" />
         <CanonicalLink />
       </head>

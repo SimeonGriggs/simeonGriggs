@@ -14,7 +14,11 @@ export function ErrorPage({status}: {status: number}) {
       <title>{`${title} | ${SITE_NAME}`}</title>
       <meta name="robots" content="noindex" />
       <Header title={SITE_NAME} />
-      <main className="grid grid-cols-1 px-4 md:grid-cols-12 md:px-0 lg:grid-cols-16">
+      <main
+        id="content"
+        tabIndex={-1}
+        className="grid grid-cols-1 px-4 outline-none md:grid-cols-12 md:px-0 lg:grid-cols-16"
+      >
         <div className="flex flex-col items-start gap-y-6 py-48 md:col-span-8 md:col-start-3 lg:col-span-8 lg:col-start-5">
           <p className="font-mono text-blue-500 dark:text-blue-200">{status}</p>
           <Heading as="h1">{title}</Heading>
