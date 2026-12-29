@@ -8,11 +8,14 @@ import {
 import {Banner} from '~/components/Banner'
 import Header from '~/components/Header'
 import {removeTrailingSlash} from '~/lib/helpers'
+import {skipContentReload} from '~/lib/revalidation'
 import {getRequestClient} from '~/sanity/preview.server'
 import {SITE_META_QUERY} from '~/sanity/queries'
 import type {SiteMeta} from '~/types/siteMeta'
 import {siteMetaZ} from '~/types/siteMeta'
 import type {Route} from './+types/_website'
+
+export const shouldRevalidate = skipContentReload
 
 export const meta = ({loaderData}: Route.MetaArgs) => {
   const routeData = loaderData

@@ -2,6 +2,7 @@ import {useLoaderData} from 'react-router'
 
 import {Timeline} from '~/components/Timeline'
 import {useRootLoaderData} from '~/hooks/useRootLoaderData'
+import {skipContentReload} from '~/lib/revalidation'
 import {sortArticles} from '~/lib/sortArticles'
 import {getRequestClient} from '~/sanity/preview.server'
 import {HOME_QUERY} from '~/sanity/queries'
@@ -11,6 +12,8 @@ import {PortableText} from '@portabletext/react'
 import type {Route} from './+types/_website._index'
 
 export const handle = {id: `home`}
+
+export const shouldRevalidate = skipContentReload
 
 export const loader = async ({request, context}: Route.LoaderArgs) => {
   const query = HOME_QUERY
