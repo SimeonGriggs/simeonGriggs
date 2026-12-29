@@ -31,6 +31,7 @@ export const ARTICLE_QUERY = groq`*[_type == "article" && slug.current == $slug]
   published,
   updated,
   summary,
+  seo { seoTitle, seoDescription },
   image { ${SANITY_IMAGE_OBJECT_STUB} },
   "tableOfContents": content[style in ["h2", "h3"]],
   content[] {

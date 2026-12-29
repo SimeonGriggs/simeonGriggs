@@ -12,6 +12,12 @@ export const articleZ = z.object({
   updated: z.string().nullable(),
   title: z.string().nullable(),
   summary: z.string().nullable(),
+  seo: z
+    .object({
+      seoTitle: z.string().nullable(),
+      seoDescription: z.string().nullable(),
+    })
+    .nullable(),
   image: optionalImageZ,
   tableOfContents: z.array(typedObjectZ).nullable(),
   content: z.array(typedObjectZ).nullable(),

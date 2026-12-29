@@ -27,7 +27,11 @@ export const meta: MetaFunction<
     (match) => match.id === `routes/_website`,
   )?.loaderData
 
-  const {_id, _updatedAt, title, summary} = routeData?.article ?? {}
+  const article = routeData?.article
+  const {_id, _updatedAt, seo} = article ?? {}
+  // What search results and shared links show, when it should differ from the page
+  const title = seo?.seoTitle || article?.title
+  const description = seo?.seoDescription || article?.summary
   const baseUrl = layoutData?.origin ?? PROD_OG_URL
   const ogImageUrl = new URL(`/api/og`, baseUrl)
 
@@ -45,16 +49,16 @@ export const meta: MetaFunction<
 
   return [
     {title: pageTitle},
-    {name: 'description', content: summary},
+    {name: 'description', content: description},
     {property: 'twitter:card', content: 'summary_large_image'},
     {
       property: 'twitter:creator',
       content: layoutData ? String(layoutData.siteMeta?.author) : '',
     },
     {property: 'twitter:title', content: pageTitle},
-    {property: 'twitter:description', content: summary},
+    {property: 'twitter:description', content: description},
     {property: 'og:title', content: pageTitle},
-    {property: 'og:description', content: summary},
+    {property: 'og:description', content: description},
     {property: 'og:type', content: 'website'},
     {property: 'og:image:width', content: String(OG_IMAGE_WIDTH)},
     {property: 'og:image:height', content: String(OG_IMAGE_HEIGHT)},
