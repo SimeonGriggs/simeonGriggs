@@ -1,12 +1,9 @@
 import type {MetaFunction} from 'react-router'
 import {useLoaderData} from 'react-router'
-import {
-  OG_IMAGE_HEIGHT,
-  OG_IMAGE_WIDTH,
-  PROD_OG_URL,
-} from '../../../../packages/constants/src'
+import {OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH, PROD_OG_URL} from '@repo/constants'
 
 import Article from '~/components/Article'
+import {skipContentReload} from '~/lib/revalidation'
 import type {loader as layoutLoader} from '~/routes/_website'
 import {getRequestClient} from '~/sanity/preview.server'
 import {ARTICLE_QUERY} from '~/sanity/queries'
@@ -15,6 +12,8 @@ import {articleZ} from '~/types/article'
 import type {Route} from './+types/_website.$slug'
 
 export const handle = {id: `article`}
+
+export const shouldRevalidate = skipContentReload
 
 export const meta: MetaFunction<
   typeof loader,

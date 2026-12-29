@@ -11,7 +11,7 @@ type ArticleProps = {
 }
 
 export default function Article(props: ArticleProps) {
-  const {_id, title, summary, tableOfContents, content, updated, published} =
+  const {title, summary, tableOfContents, content, updated, published} =
     props.article
 
   return (

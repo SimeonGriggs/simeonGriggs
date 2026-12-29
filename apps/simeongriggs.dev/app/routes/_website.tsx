@@ -1,18 +1,17 @@
-import {Outlet, ScrollRestoration, useLoaderData} from 'react-router'
-import {
-  OG_IMAGE_HEIGHT,
-  OG_IMAGE_WIDTH,
-  PROD_OG_URL,
-} from '../../../../packages/constants/src'
+import {Outlet, useLoaderData} from 'react-router'
+import {OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH, PROD_OG_URL} from '@repo/constants'
 
 import {Banner} from '~/components/Banner'
 import Header from '~/components/Header'
 import {removeTrailingSlash} from '~/lib/helpers'
+import {skipContentReload} from '~/lib/revalidation'
 import {getRequestClient} from '~/sanity/preview.server'
 import {SITE_META_QUERY} from '~/sanity/queries'
 import type {SiteMeta} from '~/types/siteMeta'
 import {siteMetaZ} from '~/types/siteMeta'
 import type {Route} from './+types/_website'
+
+export const shouldRevalidate = skipContentReload
 
 export const meta = ({loaderData}: Route.MetaArgs) => {
   const routeData = loaderData
@@ -76,7 +75,6 @@ export default function Website() {
       <main id="content" tabIndex={-1} className="outline-none">
         <Outlet />
       </main>
-      <ScrollRestoration />
     </>
   )
 }

@@ -10,7 +10,6 @@ import {useSanityConfig} from '~/hooks/useSanityConfig'
 import {ChevronDownIcon} from '@heroicons/react/24/outline'
 import Published from './Published'
 import {Link, useSearchParams} from 'react-router'
-import type {Talk} from '~/types/talk'
 import {BlockH2, Subheading} from '@repo/frontend'
 import clsx from 'clsx'
 

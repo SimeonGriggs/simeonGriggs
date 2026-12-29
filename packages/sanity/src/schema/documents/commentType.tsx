@@ -1,6 +1,5 @@
 import {defineField, defineType} from 'sanity'
 
-import CommentPreview from '../../components/CommentPreview'
 import HeroIcon from '../../components/HeroIcon'
 
 export const commentType = defineType({
@@ -13,9 +12,6 @@ export const commentType = defineType({
       title: 'Comment on block',
       type: 'string',
       readOnly: true,
-      components: {
-        input: CommentPreview,
-      },
     }),
     defineField({
       name: 'commentOn',

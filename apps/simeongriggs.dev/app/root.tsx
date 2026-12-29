@@ -22,8 +22,11 @@ import {getEnv} from '~/env.server'
 import {getPreviewPerspective} from '~/sanity/preview.server'
 import {resolveSanityConfig} from '~/sanity/resolveSanityConfig'
 import {getBodyClassNames} from '~/lib/getBodyClassNames'
+import {skipSearchChanges} from '~/lib/revalidation'
 
 export const handle = {id: `root`}
+
+export const shouldRevalidate = skipSearchChanges
 
 const fonts = [
   `/fonts/Archivo-Variable.woff2`,
