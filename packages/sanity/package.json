@@ -4,6 +4,9 @@
   "exports": {
     ".": "./src/index.ts"
   },
+  "scripts": {
+    "typecheck": "tsc"
+  },
   "dependencies": {
     "@heroicons/react": "^2.2.0",
     "@repo/constants": "workspace:*",
@@ -23,6 +26,7 @@
   },
   "devDependencies": {
     "@types/react": "^19.3.4",
-    "@types/react-dom": "^19.3.0"
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.1.2"
   }
 }

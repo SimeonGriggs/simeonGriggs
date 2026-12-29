@@ -20,8 +20,8 @@ function createSrcsetString(config: CreateSrcsetStringConfig) {
   const aspectRatio = config.width / config.height
 
   const sizes = WIDTHS
-    // for every preset width larger than the supplied width
-    .filter((w) => w <= config.width)
+    // Up to twice the displayed width, for high density screens
+    .filter((w) => w <= config.width * 2)
     // Create a new URL
     .map((width) => {
       const height = Number((width / aspectRatio).toFixed(0))
@@ -30,7 +30,6 @@ function createSrcsetString(config: CreateSrcsetStringConfig) {
         urlFor(asset, sanity)
           .width(width)
           .height(height)
-          .dpr(2)
           .auto('format')
           .toString(),
         `${width}w`,
@@ -43,6 +42,7 @@ function createSrcsetString(config: CreateSrcsetStringConfig) {
 type SanityImageProps = {
   asset: SanityImageSource
   loading?: 'eager' | 'lazy'
+  fetchPriority?: 'high' | 'low' | 'auto'
   className?: string
   alt?: string
   width?: number
@@ -89,7 +89,6 @@ export default function SanityImage(props: SanityImageProps) {
       url: urlFor(asset, sanity)
         .width(width)
         .height(height)
-        .dpr(2)
         .auto('format')
         .toString(),
       srcset: createSrcsetString({asset, sanity, width, height}),
@@ -101,6 +100,7 @@ export default function SanityImage(props: SanityImageProps) {
       className={className}
       src={url}
       loading={loading}
+      fetchPriority={props.fetchPriority}
       alt={props.alt ?? ``}
       width={width}
       height={height}

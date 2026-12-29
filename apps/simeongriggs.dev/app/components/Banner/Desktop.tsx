@@ -7,6 +7,7 @@ import {z} from 'zod'
 
 import {useSanityConfig} from '~/hooks/useSanityConfig'
 
+import {EMPTY_IMAGE} from './emptyImage'
 import type {BannerSize} from './getNewBannerSize'
 
 const bannerConfigZ = z.object({
@@ -76,9 +77,11 @@ export function Desktop(props: DesktopProps) {
             </div>
           )}
         {typeof bannerImage !== 'string' && 'asset' in bannerImage && (
-          <>
+          <picture>
+            <source media="(max-width: 767.98px)" srcSet={EMPTY_IMAGE} />
             <motion.img
               loading="eager"
+              fetchPriority="high"
               key={[
                 bannerConfigDesktop.key,
                 JSON.stringify(bannerImage.asset),
@@ -102,7 +105,7 @@ export function Desktop(props: DesktopProps) {
               transition={{duration: 0.33}}
               exit={{opacity: 0}}
             />
-          </>
+          </picture>
         )}
       </motion.div>
     </motion.div>

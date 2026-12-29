@@ -8,6 +8,9 @@ Production deployments and remote preview uploads run only through Cloudflare Wo
 2. Start the app with `pnpm --filter simeongriggs-blog dev`.
 3. Generate Cloudflare and route types with `pnpm --filter simeongriggs-blog cf-typegen`.
 4. Run `pnpm --filter simeongriggs-blog test`, `pnpm --filter simeongriggs-blog typecheck`, and `pnpm --filter simeongriggs-blog build` before pushing.
+5. After a build, run `pnpm --filter simeongriggs-blog test:worker` to request the built site's pages with Sanity replaced by fixtures.
+
+The `Checks` GitHub workflow runs the same commands on every pull request.
 
 `pnpm --filter simeongriggs-blog preview` builds and serves the app locally with Vite. It does not publish a Cloudflare preview.
 
@@ -39,8 +42,8 @@ Configure these public variables in Production and Previews Base:
 
 Configure these secrets in Production and Previews Base:
 
-- `SANITY_READ_TOKEN`
-- `SANITY_SESSION_SECRET`
+- `SANITY_READ_TOKEN`: a Viewer token that lets Studio preview read drafts
+- `SANITY_SESSION_SECRET`: any random string, used to sign the preview cookie
 
 The empty `previews` block lets Worker Previews use the runtime settings stored in Previews Base. Do not pass `--ignore-base-config`. The `keep_vars` setting preserves Production variables when CF Builds deploys. Production and Worker Previews use separate runtime settings.
 
