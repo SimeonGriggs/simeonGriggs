@@ -1,7 +1,6 @@
 import {z} from 'zod'
 
 import {typedObjectZ} from './block'
-import {commentKeyZ} from './comment'
 import {sanityImageObjectExtendedZ} from './image'
 import {slugZ} from './slug'
 
@@ -16,7 +15,6 @@ export const articleZ = z.object({
   image: sanityImageObjectExtendedZ.nullable(),
   tableOfContents: z.array(typedObjectZ).nullable(),
   content: z.array(typedObjectZ).nullable(),
-  comments: z.array(commentKeyZ).nullable(),
 })
 
 export const articlesZ = z.array(articleZ)

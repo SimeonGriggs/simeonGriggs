@@ -35,11 +35,6 @@ export const commentType = defineType({
       type: 'string',
       readOnly: true,
     }),
-    defineField({
-      name: 'email',
-      type: 'string',
-      readOnly: true,
-    }),
   ],
   icon: () => <HeroIcon icon="comment" />,
   preview: {

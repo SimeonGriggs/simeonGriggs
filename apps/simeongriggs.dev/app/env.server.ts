@@ -3,7 +3,6 @@ import {createContext, RouterContextProvider} from 'react-router'
 export interface AppEnv {
   ASSETS?: Fetcher
   SANITY_READ_TOKEN?: string
-  SANITY_WRITE_TOKEN?: string
   SANITY_SESSION_SECRET?: string
   VITE_SANITY_PROJECT_ID?: string
   VITE_SANITY_DATASET?: string
