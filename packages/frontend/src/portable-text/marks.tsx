@@ -14,6 +14,9 @@ export const markComponents: Partial<PortableTextComponents> = {
       </code>
     ),
     link: ({value, children}) => {
+      // Editors can add a link before its address
+      if (!value?.href) return <>{children}</>
+
       return (
         <Link
           to={value.href}
@@ -24,6 +27,9 @@ export const markComponents: Partial<PortableTextComponents> = {
       )
     },
     reference: ({value, children}) => {
+      // The linked article may be unpublished or deleted
+      if (!value?.slug) return <>{children}</>
+
       return (
         <Link
           to={`/${value.slug}`}

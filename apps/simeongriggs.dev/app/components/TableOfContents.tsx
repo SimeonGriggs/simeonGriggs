@@ -1,4 +1,4 @@
-import {type PortableTextBlock} from '@portabletext/react'
+import {toPlainText, type PortableTextBlock} from '@portabletext/react'
 import {Link} from 'react-router'
 import {scrollableKey} from '~/lib/scrollableId'
 
@@ -7,10 +7,13 @@ type TableOfContentsProps = {
 }
 
 export default function TableOfContents(props: TableOfContentsProps) {
-  const headings = props.value.map((heading) => ({
-    id: scrollableKey(heading._key ?? ''),
-    title: heading.children[0].text,
-  }))
+  const headings = props.value
+    .map((heading) => ({
+      id: scrollableKey(heading._key ?? ''),
+      // A heading with a link or code in it is split into several children
+      title: toPlainText(heading).trim(),
+    }))
+    .filter((heading) => heading.title)
 
   return (
     <div className="sticky top-3">

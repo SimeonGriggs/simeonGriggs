@@ -43,6 +43,7 @@ export const handler = documentEventHandler<Projection>(
           try {
             // Determine parser based on language
             const parser = getParserForLanguage(block.language)
+            if (!parser) return block
 
             // Format the code using Prettier
             const formattedCode = await prettier.format(block.code, {
@@ -105,12 +106,15 @@ export const handler = documentEventHandler<Projection>(
   },
 )
 
-function getParserForLanguage(language?: string): string {
+/** Undefined for languages Prettier can't format, such as `sh` and `text`. */
+function getParserForLanguage(language?: string): string | undefined {
   if (!language) return 'babel'
 
   const languageMap: Record<string, string> = {
+    typescript: 'typescript',
     tsx: 'typescript',
     ts: 'typescript',
+    javascript: 'babel',
     jsx: 'babel',
     js: 'babel',
     json: 'json',
@@ -124,5 +128,5 @@ function getParserForLanguage(language?: string): string {
     md: 'markdown',
   }
 
-  return languageMap[language] || 'babel'
+  return languageMap[language]
 }

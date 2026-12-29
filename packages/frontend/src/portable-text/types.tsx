@@ -1,5 +1,5 @@
 import type {PortableTextComponents} from '@portabletext/react'
-import {image} from '../image'
+import {ContentImage} from '../components/content-image'
 import {TypeButton} from '../components/type-button'
 import {TypeCodeSandbox} from '../components/codesandbox'
 import TypeTldraw from '../components/tldraw'
@@ -10,13 +10,16 @@ import {TypeVideo} from './types-video'
 
 export const typeComponents: Partial<PortableTextComponents> = {
   types: {
-    image: ({value}) => (
-      <img
-        alt={value.asset?.altText || ''}
-        src={image(value).width(1000).url()}
-        className="w-full rounded-2xl"
-      />
-    ),
+    // An image block has no asset until an editor chooses one
+    image: ({value}) =>
+      value.asset ? (
+        <ContentImage
+          source={value}
+          assetId={value.asset._id}
+          alt={value.asset.altText}
+          crop={value.crop}
+        />
+      ) : null,
     gallery: TypeGallery,
     talks: TypeTalks,
     break: ({value}) => {

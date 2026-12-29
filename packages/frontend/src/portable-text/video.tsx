@@ -1,6 +1,14 @@
 import {PlayIcon} from '@heroicons/react/24/outline'
 import getYouTubeID from 'get-youtube-id'
 
+function parseUrl(url: string) {
+  try {
+    return new URL(url)
+  } catch {
+    return null
+  }
+}
+
 type VideoProps = {
   url: string
   title?: string
@@ -9,7 +17,9 @@ type VideoProps = {
 
 export function Video(props: VideoProps) {
   const {url, title, poster} = props
-  const urlCheck = new URL(url)
+  const urlCheck = parseUrl(url)
+
+  if (!urlCheck) return null
 
   if (urlCheck.hostname === 'www.loom.com') {
     const loomId = urlCheck.pathname
@@ -31,6 +41,8 @@ export function Video(props: VideoProps) {
   }
 
   const id = getYouTubeID(url)
+  const thumbnail =
+    poster ?? (id ? `https://i.ytimg.com/vi/${id}/maxresdefault.jpg` : null)
 
   return (
     <a
@@ -42,12 +54,14 @@ export function Video(props: VideoProps) {
       <div className="absolute inset-0 z-10 flex items-center justify-center bg-blue-500/50 text-white transition-colors duration-1000 group-hover:bg-blue-500/20">
         <PlayIcon className="h-auto w-1/6 transition-transform duration-250 group-hover:scale-125" />
       </div>
-      <img
-        src={poster ?? `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`}
-        loading="lazy"
-        alt={title ?? ``}
-        className="h-full w-full object-cover"
-      />
+      {thumbnail ? (
+        <img
+          src={thumbnail}
+          loading="lazy"
+          alt={title ?? ``}
+          className="h-full w-full object-cover"
+        />
+      ) : null}
     </a>
   )
 }
