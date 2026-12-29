@@ -17,6 +17,4 @@ export const articleZ = z.object({
   content: z.array(typedObjectZ).nullable(),
 })
 
-export const articlesZ = z.array(articleZ)
-
 export type Article = z.infer<typeof articleZ>
