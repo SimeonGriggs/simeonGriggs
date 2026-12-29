@@ -5,7 +5,7 @@ type TypeGalleryValue = {
   images: {
     _id: string
     url: string
-    alt: string
+    altText?: string | null
     description: string
   }[]
 }
@@ -22,14 +22,14 @@ export function TypeGallery(
           {photo.url ? (
             <a href={`${photo.url}?dl=1`} title="Click to Download">
               <img
-                alt={photo.alt || ''}
+                alt={photo.altText || ''}
                 src={image(photo).width(1000).url()}
                 className="w-full rounded-2xl"
               />
             </a>
           ) : (
             <img
-              alt={photo.alt || ''}
+              alt={photo.altText || ''}
               src={image(photo).width(1000).url()}
               className="w-full rounded-2xl"
             />

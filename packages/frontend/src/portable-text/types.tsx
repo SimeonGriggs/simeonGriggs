@@ -12,7 +12,7 @@ export const typeComponents: Partial<PortableTextComponents> = {
   types: {
     image: ({value}) => (
       <img
-        alt={value.alt || ''}
+        alt={value.asset?.altText || ''}
         src={image(value).width(1000).url()}
         className="w-full rounded-2xl"
       />

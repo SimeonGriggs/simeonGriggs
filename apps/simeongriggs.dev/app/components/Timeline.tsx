@@ -117,14 +117,16 @@ function Video({
   return (
     <article className="relative w-full min-w-0 overflow-hidden rounded-tl-lg rounded-tr-4xl rounded-b-lg bg-white shadow-md ring-1 shadow-black/5 ring-black/5 dark:bg-blue-900">
       <div className="relative isolate flex aspect-[16/9] w-full flex-col justify-end overflow-hidden">
-        <img
-          alt=""
-          loading="lazy"
-          sizes="(min-width: 768px) 50vw, 100vw"
-          srcSet={thumbnailSrcSet}
-          src={article.thumbnailUrl}
-          className="absolute inset-0 -z-10 size-full object-cover"
-        />
+        {article.thumbnailUrl ? (
+          <img
+            alt=""
+            loading="lazy"
+            sizes="(min-width: 768px) 50vw, 100vw"
+            srcSet={thumbnailSrcSet}
+            src={article.thumbnailUrl}
+            className="absolute inset-0 -z-10 size-full object-cover"
+          />
+        ) : null}
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-blue-600 via-blue-600/40" />
         <div className="absolute inset-0 -z-10 rounded-r-2xl ring-1 ring-blue-700/10 ring-inset" />
 
@@ -187,17 +189,17 @@ function Talk({article}: {article: TalkStub}) {
     _id: article._id,
     _type: 'youTubeVideo' as const,
     title: [article.title, article.event].filter(Boolean).join(' @ ') || '',
-    summary: article.summary || '',
-    published: article.published || '',
-    link: article.link || '',
-    duration: '', // Talk doesn't have duration, so we'll use empty string
+    summary: article.summary,
+    published: article.published,
+    link: article.link,
+    duration: null, // Talks don't have a duration
     thumbnailUrl: article.image
       ? urlFor(article.image, sanity)
           .width(1920)
           .height(1080)
           .auto('format')
-          .url() || ''
-      : '',
+          .url()
+      : null,
   }
 
   return (
@@ -297,7 +299,7 @@ function Tabs({tabs, current, onChange}: TabsProps) {
           value={current}
           aria-label="Select a tab"
           onChange={(event) => onChange(event.target.value)}
-          className="w-full appearance-none rounded-md bg-white py-2 pr-8 pl-3 text-base text-gray-900 outline -outline-offset-1 outline-gray-300 focus:outline-2 focus:-outline-offset-2 focus:outline-blue-600 dark:bg-blue-950"
+          className="col-start-1 row-start-1 w-full appearance-none rounded-md bg-white py-2 pr-8 pl-3 text-base text-gray-900 outline -outline-offset-1 outline-gray-300 focus:outline-2 focus:-outline-offset-2 focus:outline-blue-600 dark:bg-blue-950 dark:text-white dark:outline-blue-300"
         >
           {tabs.map((tab) => (
             <option value={tab} key={tab}>
@@ -307,7 +309,7 @@ function Tabs({tabs, current, onChange}: TabsProps) {
         </select>
         <ChevronDownIcon
           aria-hidden="true"
-          className="pointer-events-none col-start-1 row-start-1 mr-3 size-5 self-center justify-self-end text-blue-500"
+          className="pointer-events-none col-start-1 row-start-1 mr-3 size-5 self-center justify-self-end text-blue-500 dark:text-blue-200"
         />
       </div>
       <div className="sticky top-0 z-10 hidden bg-white lg:block dark:bg-blue-950">

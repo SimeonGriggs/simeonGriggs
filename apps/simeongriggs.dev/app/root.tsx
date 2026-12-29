@@ -1,3 +1,5 @@
+import styles from '@repo/tailwind/app.css?url'
+import type {ReactNode} from 'react'
 import type {LinksFunction, LoaderFunctionArgs} from 'react-router'
 import {
   Links,
@@ -8,15 +10,18 @@ import {
   isRouteErrorResponse,
   useLoaderData,
   useRouteError,
+  useRouteLoaderData,
 } from 'react-router'
 import {z} from 'zod'
 
 import CanonicalLink from '~/components/CanonicalLink'
+import {ErrorPage} from '~/components/ErrorPage'
+import {Preview} from '~/components/Preview'
 import {themePreferenceCookie} from '~/cookies'
 import {getEnv} from '~/env.server'
+import {getPreviewPerspective} from '~/sanity/preview.server'
 import {resolveSanityConfig} from '~/sanity/resolveSanityConfig'
 import {getBodyClassNames} from '~/lib/getBodyClassNames'
-import {getDomainUrl} from '~/lib/getDomainUrl'
 
 export const handle = {id: `root`}
 
@@ -27,6 +32,8 @@ const fonts = [
 
 export const links: LinksFunction = () => {
   return [
+    {rel: 'preload', href: styles, as: 'style'},
+    {rel: 'stylesheet', href: styles},
     ...fonts.map((href: string) => ({
       rel: 'preload',
       as: 'font',
@@ -54,18 +61,16 @@ export const loader = async ({request, context}: LoaderFunctionArgs) => {
     .parse(cookie.themePreference)
 
   return {
+    preview: Boolean(await getPreviewPerspective(request, context)),
     themePreference: themePreference || 'light',
     sanity: resolveSanityConfig(getEnv(context)),
-    requestInfo: {
-      origin: getDomainUrl(request),
-    },
   }
 }
 
-export default function App() {
-  const {themePreference, requestInfo} = useLoaderData<typeof loader>()
-
-  const bodyClassNames = getBodyClassNames(themePreference)
+export function Layout({children}: {children: ReactNode}) {
+  // Missing when the root loader itself failed, so nothing here can rely on it
+  const data = useRouteLoaderData<typeof loader>('root')
+  const themePreference = data?.themePreference ?? 'light'
 
   return (
     <html lang="en" className="scroll-pt-12 overflow-auto scroll-smooth">
@@ -77,10 +82,10 @@ export default function App() {
         <meta name="theme-color" content="#2522fc" />
         <meta name="color-scheme" content={themePreference} />
         <meta name="type" content="website" />
-        <CanonicalLink origin={requestInfo.origin} />
+        <CanonicalLink />
       </head>
-      <body className={bodyClassNames}>
-        <Outlet />
+      <body className={getBodyClassNames(themePreference)}>
+        {children}
         <ScrollRestoration />
         <Scripts />
       </body>
@@ -88,37 +93,19 @@ export default function App() {
   )
 }
 
-function RootBoundary() {
-  const error = useRouteError()
-
-  if (isRouteErrorResponse(error)) {
-    return (
-      <div className="prose lg:prose-xl container mx-auto">
-        <h1>
-          {error.status} {error.statusText}
-        </h1>
-        <p>
-          <a href="/">Go home</a>
-        </p>
-      </div>
-    )
-  }
+export default function App() {
+  const {preview} = useLoaderData<typeof loader>()
 
   return (
-    <div className="prose lg:prose-xl container mx-auto">
-      <h1>Unknown error</h1>
-      <p>
-        <a href="/">Go home</a>
-      </p>
-    </div>
+    <>
+      <Outlet />
+      {preview ? <Preview /> : null}
+    </>
   )
 }
 
 export function ErrorBoundary() {
-  return <RootBoundary />
-}
+  const error = useRouteError()
 
-// Back-compat with older Remix-style route modules.
-export function CatchBoundary() {
-  return <RootBoundary />
+  return <ErrorPage status={isRouteErrorResponse(error) ? error.status : 500} />
 }

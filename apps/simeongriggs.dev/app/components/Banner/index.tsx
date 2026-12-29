@@ -5,7 +5,6 @@ import {useWindowSize} from 'usehooks-ts'
 import type {loader as homeLoader} from '~/routes/_website._index'
 import type {loader as pageLoader} from '~/routes/_website.$slug'
 import type {ArticleStub} from '~/types/stubs'
-import {articleStubZ} from '~/types/stubs'
 
 import {Desktop} from './Desktop'
 import {getNewBannerSize} from './getNewBannerSize'
@@ -24,15 +23,10 @@ export function Banner() {
   let bannerImage: ArticleStub['image'] = null
 
   if (isHome && homeData) {
-    const firstBlogPostWithImage = articleStubZ.parse(
+    bannerImage =
       homeData.data
         .filter((a) => a._type === 'article')
-        .find((b) => Boolean(b.image && b.published)),
-    )
-
-    bannerImage = firstBlogPostWithImage?.image
-      ? firstBlogPostWithImage.image
-      : null
+        .find((b) => Boolean(b.image && b.published))?.image ?? null
   } else if (pageData) {
     bannerImage = pageData?.article?.image ? pageData.article.image : null
   }

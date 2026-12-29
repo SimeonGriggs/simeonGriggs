@@ -3,7 +3,7 @@ import {BlockH2, BlockNormal, Button} from '@repo/frontend'
 import {clsx} from 'clsx'
 
 const Subscribe = () => (
-  <aside className="rounded-tr-4xl relative min-w-0 overflow-hidden rounded-b-lg rounded-tl-lg bg-white p-8 shadow-md shadow-black/5 ring-1 ring-black/5 dark:bg-blue-900">
+  <aside className="relative min-w-0 overflow-hidden rounded-tl-lg rounded-tr-4xl rounded-b-lg bg-white p-8 shadow-md ring-1 shadow-black/5 ring-black/5 dark:bg-blue-900">
     <BlockH2>There's more where this came from</BlockH2>
     <BlockNormal>Subscribe for updates. Not spam.</BlockNormal>
 
@@ -25,13 +25,15 @@ const Subscribe = () => (
         <div className="formkit-field flex-1">
           <Input
             name="email_address"
+            aria-label="Email address"
             placeholder="Your email address"
             required
             type="email"
             className={clsx(
-              'block w-full rounded-lg border border-transparent bg-white shadow-sm ring-1 ring-black/10',
+              'block w-full rounded-lg border border-transparent bg-white text-gray-950 shadow-sm ring-1 ring-black/10',
+              'dark:bg-blue-950 dark:text-white dark:ring-blue-300',
               'p-2 text-base/6 sm:text-sm/6',
-              'data-focus:outline-2 data-focus:-outline-offset-1 data-focus:outline-black',
+              'data-focus:outline-2 data-focus:-outline-offset-1 data-focus:outline-black dark:data-focus:outline-white',
             )}
           />
         </div>
