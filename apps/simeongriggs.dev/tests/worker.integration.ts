@@ -86,6 +86,13 @@ test('article page renders its content and sharing metadata', async () => {
   )
 })
 
+test('article images load lazily and reserve their cropped size', async () => {
+  const html = await (await server.fetch(`/${article.slug.current}`)).text()
+  const photo = html.match(/<img[^>]*alt="Photo description"[^>]*>/)?.[0] ?? ''
+  assert.match(photo, /loading="lazy"/)
+  assert.match(photo, /width="1000" height="1000"/)
+})
+
 test('unfinished content does not stop an article from rendering', async () => {
   const response = await server.fetch(`/${unfinishedArticle.slug.current}`)
   assert.equal(response.status, 200)

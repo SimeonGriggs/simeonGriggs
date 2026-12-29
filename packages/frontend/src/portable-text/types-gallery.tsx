@@ -1,5 +1,5 @@
 import type {PortableTextTypeComponentProps} from '@portabletext/react'
-import {image} from '../image'
+import {ContentImage} from '../components/content-image'
 
 type TypeGalleryValue = {
   images?:
@@ -23,17 +23,17 @@ export function TypeGallery(
         <p key={photo._id} className="my-10 text-base/8 first:mt-0 last:mb-0">
           {photo.url ? (
             <a href={`${photo.url}?dl=1`} title="Click to Download">
-              <img
-                alt={photo.altText || ''}
-                src={image(photo).width(1000).url()}
-                className="w-full rounded-2xl"
+              <ContentImage
+                source={photo}
+                assetId={photo._id}
+                alt={photo.altText}
               />
             </a>
           ) : (
-            <img
-              alt={photo.altText || ''}
-              src={image(photo).width(1000).url()}
-              className="w-full rounded-2xl"
+            <ContentImage
+              source={photo}
+              assetId={photo._id}
+              alt={photo.altText}
             />
           )}
 

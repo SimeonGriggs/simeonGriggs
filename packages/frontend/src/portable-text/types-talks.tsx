@@ -55,6 +55,9 @@ function TalkCard(props: TalkCardProps) {
         <img
           alt={props.image?.asset?.altText || ''}
           src={poster}
+          width={1980}
+          height={1080}
+          loading="lazy"
           className="w-full rounded-2xl"
         />
       ) : null}

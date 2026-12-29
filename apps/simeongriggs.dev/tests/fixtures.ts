@@ -38,7 +38,20 @@ const articleStub = {
 export const article = {
   ...articleStub,
   tableOfContents: [heading],
-  content: [heading, block('body', 'normal', 'Body of the first article')],
+  content: [
+    heading,
+    block('body', 'normal', 'Body of the first article'),
+    {
+      _type: 'image',
+      _key: 'photo',
+      // Leaves 600x600 of the original
+      crop: {top: 0.25, bottom: 0, left: 0.25, right: 0.25},
+      asset: {
+        _id: 'image-0123456789abcdef0123456789abcdef01234567-1200x800-jpg',
+        altText: 'Photo description',
+      },
+    },
+  ],
 }
 
 const withMark = (key: string, text: string, mark: object) => ({
