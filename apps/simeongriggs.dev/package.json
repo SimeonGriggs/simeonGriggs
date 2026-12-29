@@ -9,6 +9,7 @@
     "preview": "react-router build && vite preview",
     "test": "node --import tsx --test tests/*.test.ts && node build-tools/generate-harfbuzz.mjs --check",
     "typecheck": "react-router typegen && tsc",
+    "test:worker": "node --import tsx --test tests/worker.integration.ts",
     "test:og": "node --import tsx --test tests/og.integration.ts"
   },
   "dependencies": {
