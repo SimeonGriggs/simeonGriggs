@@ -5,14 +5,20 @@ const SANITY_IMAGE_OBJECT_STUB_ASSET = groq`
   _type,
   altText,
   description,
-  metadata {
-    blurHash
-  },
 `
 const SANITY_IMAGE_OBJECT_STUB = groq`
   crop,
   hotspot,
   asset->{${SANITY_IMAGE_OBJECT_STUB_ASSET}}`
+
+// The placeholder is about 1 KB, so only the banner asks for it
+const BANNER_IMAGE = groq`
+  crop,
+  hotspot,
+  asset->{
+    ${SANITY_IMAGE_OBJECT_STUB_ASSET}
+    metadata { lqip }
+  }`
 
 export const SITE_META_QUERY = groq`*[_id == "siteMeta"][0]{
   _id,
@@ -32,7 +38,7 @@ export const ARTICLE_QUERY = groq`*[_type == "article" && slug.current == $slug]
   updated,
   summary,
   seo { seoTitle, seoDescription },
-  image { ${SANITY_IMAGE_OBJECT_STUB} },
+  image { ${BANNER_IMAGE} },
   "tableOfContents": content[style in ["h2", "h3"]],
   content[] {
         ...,
@@ -80,6 +86,13 @@ export const ARTICLE_QUERY = groq`*[_type == "article" && slug.current == $slug]
     }
   }`
 
+/** The home page shows the image of the newest article that has one. */
+export const HOME_BANNER_QUERY = groq`
+  *[
+    _type == "article" && unlisted != true &&
+    defined(published) && defined(image.asset)
+  ]|order(published desc)[0].image { ${BANNER_IMAGE} }`
+
 export const HOME_QUERY = groq`
   *[_type in ["article", "externalArticle", "talk", "youTubeVideo"] && unlisted != true]|order(published desc){
     _id,
@@ -87,7 +100,6 @@ export const HOME_QUERY = groq`
     _updatedAt,
     title,
     slug,
-    image { ${SANITY_IMAGE_OBJECT_STUB} },
     _type == "article" => {
       published,
       updated,
@@ -101,6 +113,7 @@ export const HOME_QUERY = groq`
       summary
     },
     _type == "talk" => { 
+      image { ${SANITY_IMAGE_OBJECT_STUB} },
       "published": eventDate,
       updated,
       "summary": pt::text(content),

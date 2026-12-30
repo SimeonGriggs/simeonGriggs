@@ -1,6 +1,5 @@
 import {clsx} from 'clsx'
 import {ViewTransition} from 'react'
-import {Blurhash} from 'react-blurhash'
 
 import {EMPTY_IMAGE} from './emptyImage'
 
@@ -10,7 +9,8 @@ export const DESKTOP_HEIGHT = 1400
 type DesktopProps = {
   isHome: boolean
   src: string
-  blurHash?: string | null
+  /** A tiny version of the image, shown while the full one loads */
+  lqip?: string | null
   alt: string
 }
 
@@ -25,7 +25,7 @@ const noop = () => {}
  * link is clicked, and animating that would delay the page.
  */
 export function Desktop(props: DesktopProps) {
-  const {isHome, src, blurHash, alt} = props
+  const {isHome, src, lqip, alt} = props
 
   return (
     <ViewTransition
@@ -46,24 +46,13 @@ export function Desktop(props: DesktopProps) {
         {/* The whole image, which stays the height of the screen */}
         <div
           className={clsx(
-            `absolute h-screen w-[calc(var(--col)*4)] bg-blue-500 lg:w-[calc(var(--col)*6)]`,
+            `absolute h-screen w-[calc(var(--col)*4)] bg-blue-500 bg-cover bg-center lg:w-[calc(var(--col)*6)]`,
             isHome
               ? `-top-(--col) -left-(--col) translate-x-1/6 scale-[calc(10/12)] lg:translate-x-1/8 lg:scale-[calc(15/16)]`
               : `top-0 left-0 -translate-x-1/10 lg:-translate-x-1/5`,
           )}
+          style={lqip ? {backgroundImage: `url(${lqip})`} : undefined}
         >
-          {blurHash ? (
-            <div className="absolute inset-0 overflow-hidden">
-              <Blurhash
-                hash={blurHash}
-                width={DESKTOP_WIDTH}
-                height={DESKTOP_HEIGHT}
-                resolutionX={32}
-                resolutionY={32}
-                punch={1}
-              />
-            </div>
-          ) : null}
           <picture>
             <source media="(max-width: 767.98px)" srcSet={EMPTY_IMAGE} />
             <img

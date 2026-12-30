@@ -25,9 +25,10 @@ export const sanityImageZ = z.object({
   description: z.string().nullable().optional(),
   metadata: z
     .object({
-      blurHash: z.string().nullable(),
+      lqip: z.string().nullable(),
     })
-    .nullable(),
+    .nullable()
+    .optional(),
 })
 
 // Reused a lot through queries
@@ -48,3 +49,5 @@ export const sanityImageObjectExtendedZ = z.object({
 // An image field can exist without an asset, such as after an upload is removed.
 // Treat that as no image, so the rest of the document still renders
 export const optionalImageZ = sanityImageObjectExtendedZ.nullable().catch(null)
+
+export type SanityImageObject = z.infer<typeof sanityImageObjectExtendedZ>

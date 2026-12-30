@@ -1,6 +1,8 @@
 import {PlayIcon} from '@heroicons/react/24/outline'
 import getYouTubeID from 'get-youtube-id'
 
+import {YouTubeThumbnail} from '../components/youtube-thumbnail'
+
 function parseUrl(url: string) {
   try {
     return new URL(url)
@@ -55,10 +57,10 @@ export function Video(props: VideoProps) {
         <PlayIcon className="h-auto w-1/6 transition-transform duration-250 group-hover:scale-125" />
       </div>
       {thumbnail ? (
-        <img
+        <YouTubeThumbnail
           src={thumbnail}
-          loading="lazy"
           alt={title ?? ``}
+          sizes="(min-width: 768px) 50vw, 100vw"
           className="h-full w-full object-cover"
         />
       ) : null}

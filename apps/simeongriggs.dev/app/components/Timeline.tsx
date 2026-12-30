@@ -10,7 +10,7 @@ import {useSanityConfig} from '~/hooks/useSanityConfig'
 import {ChevronDownIcon} from '@heroicons/react/24/outline'
 import Published from './Published'
 import {Link, useSearchParams} from 'react-router'
-import {BlockH2, Subheading} from '@repo/frontend'
+import {BlockH2, Subheading, YouTubeThumbnail} from '@repo/frontend'
 import clsx from 'clsx'
 
 type TimelineProps = {
@@ -69,6 +69,8 @@ function BlogPost({article}: {article: ArticleStub}) {
           <Link
             className="text-blue-500 hover:text-blue-700 dark:text-blue-200 dark:hover:text-blue-100"
             to={`/${article.slug.current}`}
+            // Starts loading the article on hover, focus or touch
+            prefetch="intent"
           >
             {article.title}
             <span aria-hidden="true">{` `}&rarr;</span>
@@ -104,6 +106,9 @@ function Summary({
   )
 }
 
+const THUMBNAIL_SIZES = '(min-width: 768px) 50vw, 100vw'
+const THUMBNAIL_CLASSES = 'absolute inset-0 -z-10 size-full object-cover'
+
 function Video({
   article,
   pillText,
@@ -116,14 +121,21 @@ function Video({
   return (
     <article className="relative w-full min-w-0 overflow-hidden rounded-tl-lg rounded-tr-4xl rounded-b-lg bg-white shadow-md ring-1 shadow-black/5 ring-black/5 dark:bg-blue-900">
       <div className="relative isolate flex aspect-[16/9] w-full flex-col justify-end overflow-hidden">
-        {article.thumbnailUrl ? (
+        {article.thumbnailUrl && thumbnailSrcSet ? (
           <img
             alt=""
             loading="lazy"
-            sizes="(min-width: 768px) 50vw, 100vw"
+            sizes={THUMBNAIL_SIZES}
             srcSet={thumbnailSrcSet}
             src={article.thumbnailUrl}
-            className="absolute inset-0 -z-10 size-full object-cover"
+            className={THUMBNAIL_CLASSES}
+          />
+        ) : article.thumbnailUrl ? (
+          <YouTubeThumbnail
+            alt=""
+            sizes={THUMBNAIL_SIZES}
+            src={article.thumbnailUrl}
+            className={THUMBNAIL_CLASSES}
           />
         ) : null}
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-blue-600 via-blue-600/40" />

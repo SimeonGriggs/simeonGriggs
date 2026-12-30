@@ -53,12 +53,3 @@ export async function getPreviewPerspective(
     ? parsePerspective(session.get('perspective'))
     : null
 }
-
-/** Drafts for an editor who is previewing, published content for anyone else. */
-export async function getRequestClient(request: Request, context: unknown) {
-  const perspective = await getPreviewPerspective(request, context)
-
-  return perspective
-    ? getPreviewClient(context, perspective)
-    : getSanityClient(context)
-}

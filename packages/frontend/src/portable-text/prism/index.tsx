@@ -4,7 +4,6 @@ import clsx from 'clsx'
 import type {Language, RenderProps} from 'prism-react-renderer'
 import {Highlight} from 'prism-react-renderer'
 import {useMemo, useRef, useState} from 'react'
-import {useCopyToClipboard} from 'usehooks-ts'
 
 import {simeonGriggsTheme} from './simeon-griggs-theme'
 
@@ -20,11 +19,14 @@ export default function Prism(props: PrismProps) {
 
   const [buttonLabel, setButtonLabel] = useState<`Copy` | `Copied`>(`Copy`)
   const copyButtonRef = useRef<HTMLButtonElement>(null)
-  const [, copy] = useCopyToClipboard()
 
   const handleCopy = async () => {
-    // False when the browser blocks the clipboard
-    if (!(await copy(code.trim()))) return
+    try {
+      await navigator.clipboard.writeText(code.trim())
+    } catch {
+      // The browser blocked the clipboard
+      return
+    }
 
     setButtonLabel(`Copied`)
 

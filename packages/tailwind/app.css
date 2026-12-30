@@ -230,11 +230,38 @@ a {
   text-orientation: mixed;
 }
 
+/* Each font has a small file for English text. The complete one has the same name,
+   and browsers only download it for a page that uses its other characters.
+   See FONTS.md for how to make the small files. */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-weight: theme('fontWeight.normal');
+  font-display: swap;
+  src: url('/fonts/JetBrainsMono-Regular-latin.woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 @font-face {
   font-family: 'JetBrains Mono';
   font-weight: theme('fontWeight.normal');
   font-display: swap;
   src: url('/fonts/JetBrainsMono-Regular.woff2');
+  unicode-range:
+    U+0100-0130, U+0132-0151, U+0154-02BA, U+02BD-02C5, U+02C7-02D9, U+02DB,
+    U+02DD-1EFF, U+2070-20AB, U+20AD-2121, U+2123-218F, U+2194-2211,
+    U+2213-2214, U+2216-25FF;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-weight: theme('fontWeight.bold');
+  font-display: swap;
+  src: url('/fonts/JetBrainsMono-Bold-latin.woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
@@ -242,6 +269,21 @@ a {
   font-weight: theme('fontWeight.bold');
   font-display: swap;
   src: url('/fonts/JetBrainsMono-Bold.woff2');
+  unicode-range:
+    U+0100-0130, U+0132-0151, U+0154-02BA, U+02BD-02C5, U+02C7-02D9, U+02DB,
+    U+02DD-1EFF, U+2070-20AB, U+20AD-2121, U+2123-218F, U+2194-2211,
+    U+2213-2214, U+2216-25FF;
+}
+
+@font-face {
+  font-family: 'Archivo';
+  src: url('/fonts/Archivo-Variable-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  font-style: normal;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
@@ -250,6 +292,21 @@ a {
   font-weight: 100 900;
   font-display: swap;
   font-style: normal;
+  unicode-range:
+    U+0100-0130, U+0132-0151, U+0154-02BA, U+02BD-02C5, U+02C7-02D9, U+02DB,
+    U+02DD-1EFF, U+2070-20AB, U+20AD-2121, U+2123-218F, U+2194-2211,
+    U+2213-2214, U+2216-25FF;
+}
+
+@font-face {
+  font-family: 'Archivo';
+  src: url('/fonts/Archivo-VariableItalic-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  font-style: italic;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
@@ -258,6 +315,10 @@ a {
   font-weight: 100 900;
   font-display: swap;
   font-style: italic;
+  unicode-range:
+    U+0100-0130, U+0132-0151, U+0154-02BA, U+02BD-02C5, U+02C7-02D9, U+02DB,
+    U+02DD-1EFF, U+2070-20AB, U+20AD-2121, U+2123-218F, U+2194-2211,
+    U+2213-2214, U+2216-25FF;
 }
 
 @layer components {
