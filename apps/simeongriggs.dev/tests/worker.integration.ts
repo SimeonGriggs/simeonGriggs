@@ -127,6 +127,17 @@ test('home page shows its banner and small video thumbnails', async () => {
   assert.ok(html.includes('/vi_webp/abc/maxresdefault.webp 1280w'))
 })
 
+test('only links loaded ahead of a click are kept by the browser', async () => {
+  const load = async (headers: Record<string, string>) => {
+    const url = `/${article.slug.current}.data`
+    const response = await server.fetch(url, {headers})
+    assert.equal(response.status, 200)
+    return response.headers.get('cache-control')
+  }
+  assert.equal(await load({'sec-purpose': 'prefetch'}), 'private, max-age=30')
+  assert.equal(await load({}), null)
+})
+
 test('unfinished content does not stop an article from rendering', async () => {
   const response = await server.fetch(`/${unfinishedArticle.slug.current}`)
   assert.equal(response.status, 200)

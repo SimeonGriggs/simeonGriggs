@@ -43,3 +43,26 @@ export default async function handleRequest(
     status: responseStatusCode,
   })
 }
+
+/**
+ * Lets the browser reuse an article it started loading when its link was
+ * hovered. Without this it asks again when the link is clicked.
+ */
+export function handleDataRequest(
+  response: Response,
+  {request}: {request: Request},
+) {
+  const purpose =
+    request.headers.get('Sec-Purpose') ?? request.headers.get('Purpose')
+
+  if (
+    request.method === 'GET' &&
+    response.ok &&
+    purpose?.includes('prefetch') &&
+    !response.headers.has('Cache-Control')
+  ) {
+    response.headers.set('Cache-Control', 'private, max-age=30')
+  }
+
+  return response
+}
