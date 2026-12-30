@@ -37,6 +37,7 @@ const articleStub = {
 
 export const article = {
   ...articleStub,
+  seo: null,
   tableOfContents: [heading],
   content: [
     heading,
@@ -68,6 +69,13 @@ const splitHeading = {
     text,
     marks: i === 1 ? ['code'] : [],
   })),
+}
+
+export const seoArticle = {
+  ...article,
+  _id: 'article-3',
+  slug: {current: 'seo-article'},
+  seo: {seoTitle: 'Title for search', seoDescription: 'Description for search'},
 }
 
 /** What a preview can contain while an editor is part way through a post. */

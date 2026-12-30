@@ -3,7 +3,13 @@ import {after, before, mock, test} from 'node:test'
 import {PNG} from 'pngjs'
 import {createTestHarness} from 'wrangler'
 
-import {article, home, siteMeta, unfinishedArticle} from './fixtures'
+import {
+  article,
+  home,
+  siteMeta,
+  seoArticle,
+  unfinishedArticle,
+} from './fixtures'
 
 /**
  * Runs the production build in the Workers runtime, with Sanity replaced by
@@ -31,7 +37,7 @@ function answerQuery(url: URL) {
   if (query.includes('"externalArticle"')) return home
   if (query.includes('slug.current == $slug')) {
     return (
-      [article, unfinishedArticle].find(
+      [article, seoArticle, unfinishedArticle].find(
         ({slug}) => slug.current === param('slug'),
       ) ?? null
     )
@@ -84,6 +90,20 @@ test('article page renders its content and sharing metadata', async () => {
     html,
     /property="og:image" content="[^"]*\/api\/og\?id=article-1/,
   )
+})
+
+test('custom SEO text replaces the title and summary in metadata only', async () => {
+  const html = await (await server.fetch(`/${seoArticle.slug.current}`)).text()
+  assert.match(html, /<title>Title for search \| Test site<\/title>/)
+  assert.match(html, /property="og:title" content="Title for search \|/)
+  for (const name of [
+    'name="description"',
+    'property="og:description"',
+    'property="twitter:description"',
+  ]) {
+    assert.ok(html.includes(`${name} content="Description for search"`), name)
+  }
+  assert.match(html, /<h1[^>]*>First article<\/h1>/)
 })
 
 test('article images load lazily and reserve their cropped size', async () => {
