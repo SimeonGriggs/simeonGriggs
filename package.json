@@ -4,6 +4,7 @@
   "scripts": {
     "dev": "pnpm -r --parallel dev",
     "lint": "oxlint --fix",
+    "doctor": "react-doctor . --yes --no-telemetry --blocking warning",
     "format": "prettier --write .",
     "typecheck": "pnpm -r typecheck && tsc -p apps/functions",
     "syncpack:list": "syncpack list",
@@ -22,6 +23,7 @@
     "@sanity/client": "^8.18.0",
     "@sanity/functions": "1.10.1",
     "oxlint": "1.100.0",
+    "react-doctor": "^0.9.23",
     "syncpack": "15.3.3",
     "typescript": "^7.1.2"
   }

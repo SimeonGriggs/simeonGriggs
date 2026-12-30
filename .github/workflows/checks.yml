@@ -28,6 +28,8 @@ jobs:
         run: pnpm exec prettier --check .
       - name: Lint
         run: pnpm exec oxlint
+      - name: React Doctor
+        run: pnpm run doctor
       - name: Typecheck
         run: pnpm typecheck
       - name: Test website

@@ -29,6 +29,8 @@ export function Video(props: VideoProps) {
 
     return (
       <div className="group relative aspect-video">
+        {/* The URL is always loom.com, which the browser keeps apart from this site */}
+        {/* react-doctor-disable-next-line react-doctor/iframe-missing-sandbox */}
         <iframe
           title={title ?? `Loom video`}
           loading="lazy"

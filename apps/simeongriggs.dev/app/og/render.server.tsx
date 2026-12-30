@@ -35,6 +35,7 @@ export async function renderOgImage(
     >
       {content.imageUrl ? (
         <img
+          alt=""
           src={content.imageUrl}
           width={400}
           height={630}
