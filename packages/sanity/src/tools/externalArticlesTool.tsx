@@ -190,7 +190,13 @@ type LearnCourse = {
   summary: string | null
 }
 
-function ExternalArticlesTool() {
+const authorName = 'Simeon Griggs'
+const userIds = {
+  exchange: `e-cfe6c944570e1d29a8a0a8722108c4af`,
+  learn: `ee20547b-3a51-4515-b4d4-dd7461928291`,
+}
+
+function useExternalArticleSync() {
   const studioClient = useClient({apiVersion: '2023-10-01'})
   // Otherwise a draft counts as a duplicate of its own published article, and
   // a force sync could delete the published one
@@ -199,16 +205,12 @@ function ExternalArticlesTool() {
     [studioClient],
   )
   const [busy, setBusy] = useState<null | Source | 'all'>(null)
-  const [log, setLog] = useState<string[]>([])
+  const [log, setLog] = useState<{id: number; text: string}[]>([])
 
-  const authorName = 'Simeon Griggs'
-  const userIds = useMemo(
-    () => ({
-      exchange: `e-cfe6c944570e1d29a8a0a8722108c4af`,
-      learn: `ee20547b-3a51-4515-b4d4-dd7461928291`,
-    }),
-    [],
-  )
+  // The log only ever grows, so its length is a unique id for the next line
+  const addLog = useCallback((text: string) => {
+    setLog((l) => [{id: l.length, text}, ...l])
+  }, [])
 
   const writeDocs = useCallback(
     async (docs: ExternalArticleDoc[], opts?: {deleteIds?: string[]}) => {
@@ -260,7 +262,7 @@ function ExternalArticlesTool() {
 
       return await writeDocs(docs, {deleteIds: existing.duplicates})
     },
-    [authorName, client, writeDocs],
+    [client, writeDocs],
   )
 
   const syncSanityGuides = useCallback(
@@ -318,7 +320,7 @@ function ExternalArticlesTool() {
 
       return await writeDocs(docs, {deleteIds: existing.duplicates})
     },
-    [client, userIds.exchange, writeDocs],
+    [client, writeDocs],
   )
 
   const syncSanityLearn = useCallback(
@@ -369,43 +371,48 @@ function ExternalArticlesTool() {
 
       return await writeDocs(docs, {deleteIds: existing.duplicates})
     },
-    [client, userIds.learn, writeDocs],
+    [client, writeDocs],
   )
 
   const run = useCallback(
     async (which: Source | 'all', opts?: {force?: boolean}) => {
       setBusy(which)
-      setLog((l) => [
+      addLog(
         `Starting sync: ${which}${opts?.force ? ' (force)' : ''} (${new Date().toLocaleString()})`,
-        ...l,
-      ])
+      )
       try {
         let count = 0
         if (which === 'planetscale' || which === 'all') {
           const n = await syncPlanetScale(opts?.force)
           count += n
-          setLog((l) => [`PlanetScale upserted: ${n}`, ...l])
+          addLog(`PlanetScale upserted: ${n}`)
         }
         if (which === 'sanity_guides' || which === 'all') {
           const n = await syncSanityGuides(opts?.force)
           count += n
-          setLog((l) => [`Sanity guides upserted: ${n}`, ...l])
+          addLog(`Sanity guides upserted: ${n}`)
         }
         if (which === 'sanity_learn' || which === 'all') {
           const n = await syncSanityLearn(opts?.force)
           count += n
-          setLog((l) => [`Sanity learn upserted: ${n}`, ...l])
+          addLog(`Sanity learn upserted: ${n}`)
         }
-        setLog((l) => [`Done. Total upserted: ${count}`, ...l])
+        addLog(`Done. Total upserted: ${count}`)
       } catch (e) {
         const msg = e instanceof Error ? e.message : String(e)
-        setLog((l) => [`Error: ${msg}`, ...l])
+        addLog(`Error: ${msg}`)
       } finally {
         setBusy(null)
       }
     },
-    [syncPlanetScale, syncSanityGuides, syncSanityLearn],
+    [addLog, syncPlanetScale, syncSanityGuides, syncSanityLearn],
   )
+
+  return {busy, log, run}
+}
+
+function ExternalArticlesTool() {
+  const {busy, log, run} = useExternalArticleSync()
 
   return (
     <Container width={2} padding={4}>
@@ -484,9 +491,9 @@ function ExternalArticlesTool() {
                   No runs yet.
                 </Text>
               ) : (
-                log.slice(0, 30).map((line, i) => (
-                  <Text key={i} size={1}>
-                    {line}
+                log.slice(0, 30).map((line) => (
+                  <Text key={line.id} size={1}>
+                    {line.text}
                   </Text>
                 ))
               )}
