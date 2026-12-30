@@ -14,7 +14,11 @@ type PrismProps = {
 }
 
 export default function Prism(props: PrismProps) {
-  const {language, highlightedLines = []} = props
+  const {language} = props
+  const highlightedLines = useMemo(
+    () => new Set(props.highlightedLines),
+    [props.highlightedLines],
+  )
   const code = useMemo(() => stegaClean(props.code), [props.code])
 
   const [buttonLabel, setButtonLabel] = useState<`Copy` | `Copied`>(`Copy`)
@@ -79,8 +83,7 @@ export default function Prism(props: PrismProps) {
             <code translate="no">
               {tokens.map((line, tokenI) => {
                 const lineProps = getLineProps({line})
-                const isHighlighted =
-                  highlightedLines && highlightedLines.includes(tokenI + 1)
+                const isHighlighted = highlightedLines.has(tokenI + 1)
 
                 return (
                   <div

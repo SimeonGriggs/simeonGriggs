@@ -24,10 +24,10 @@ const client = getCliClient({apiVersion: '2025-09-13'}).withConfig({
 })
 
 async function run() {
-  const comments = await client.fetch<Doc[]>(
-    '*[_type == "comment" && defined(email)]',
-  )
-  const playbooks = await client.fetch<Doc[]>('*[_type == "playbook"]')
+  const [comments, playbooks] = await Promise.all([
+    client.fetch<Doc[]>('*[_type == "comment" && defined(email)]'),
+    client.fetch<Doc[]>('*[_type == "playbook"]'),
+  ])
   console.log(`Comments with an email: ${comments.length}`)
   console.log(`Prompt Playbook documents: ${playbooks.length}`)
 
