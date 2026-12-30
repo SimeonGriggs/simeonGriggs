@@ -5,3 +5,6 @@
 # Font names don't change, so let browsers check again each month
 /fonts/*
   Cache-Control: public, max-age=2592000
+
+/drawings/*
+  Cache-Control: public, max-age=2592000

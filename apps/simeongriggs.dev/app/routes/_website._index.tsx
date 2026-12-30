@@ -4,8 +4,9 @@ import {Timeline} from '~/components/Timeline'
 import {useRootLoaderData} from '~/hooks/useRootLoaderData'
 import {skipContentReload} from '~/lib/revalidation'
 import {sortArticles} from '~/lib/sortArticles'
-import {getRequestClient} from '~/sanity/preview.server'
-import {HOME_QUERY} from '~/sanity/queries'
+import {fetchContent} from '~/sanity/content.server'
+import {HOME_BANNER_QUERY, HOME_QUERY} from '~/sanity/queries'
+import {optionalImageZ} from '~/types/image'
 import {parseCombinedStubs} from '~/types/stubs'
 import {components, Heading} from '@repo/frontend'
 import {PortableText} from '@portabletext/react'
@@ -16,15 +17,16 @@ export const handle = {id: `home`}
 export const shouldRevalidate = skipContentReload
 
 export const loader = async ({request, context}: Route.LoaderArgs) => {
-  const query = HOME_QUERY
-  const params = {}
+  const [data, banner] = await Promise.all([
+    fetchContent({request, context, query: HOME_QUERY}).then(
+      parseCombinedStubs,
+    ),
+    fetchContent({request, context, query: HOME_BANNER_QUERY}).then((result) =>
+      optionalImageZ.parse(result),
+    ),
+  ])
 
-  const sanity = await getRequestClient(request, context)
-  const data = await sanity
-    .fetch(query, params)
-    .then((result) => parseCombinedStubs(result))
-
-  return {data}
+  return {data, banner}
 }
 
 export default function Index() {

@@ -29,8 +29,8 @@ export const handle = {id: `root`}
 export const shouldRevalidate = skipSearchChanges
 
 const fonts = [
-  `/fonts/Archivo-Variable.woff2`,
-  `/fonts/JetBrainsMono-Regular.woff2`,
+  `/fonts/Archivo-Variable-latin.woff2`,
+  `/fonts/JetBrainsMono-Regular-latin.woff2`,
 ]
 
 export const links: LinksFunction = () => {

@@ -26,6 +26,7 @@ const Header = (props: HeaderProps) => {
       <div className="flex items-center justify-center border-r-2 border-l-2 border-blue-500 bg-blue-500 px-3 py-2 font-mono text-white md:w-full md:flex-col md:border-none md:py-8">
         <Link
           to="/"
+          prefetch="intent"
           className="md:text-vertical flex items-center justify-center hover:bg-blue-950"
         >
           {title}

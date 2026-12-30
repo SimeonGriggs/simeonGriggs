@@ -4,7 +4,7 @@ import {useSanityConfig} from '~/hooks/useSanityConfig'
 import type {loader as homeLoader} from '~/routes/_website._index'
 import type {loader as pageLoader} from '~/routes/_website.$slug'
 import {urlFor} from '~/sanity/helpers'
-import type {ArticleStub} from '~/types/stubs'
+import type {SanityImageObject} from '~/types/image'
 
 import {Desktop, DESKTOP_HEIGHT, DESKTOP_WIDTH} from './Desktop'
 import {Mobile} from './Mobile'
@@ -20,13 +20,10 @@ export function Banner() {
     'routes/_website.$slug',
   )
 
-  let bannerImage: ArticleStub['image'] = null
+  let bannerImage: SanityImageObject | null = null
 
   if (isHome && homeData) {
-    bannerImage =
-      homeData.data
-        .filter((a) => a._type === 'article')
-        .find((b) => Boolean(b.image && b.published))?.image ?? null
+    bannerImage = homeData.banner
   } else if (pageData) {
     bannerImage = pageData?.article?.image ? pageData.article.image : null
   }
@@ -51,7 +48,7 @@ export function Banner() {
           .auto('format')
           .quality(80)
           .toString()}
-        blurHash={bannerImage.asset.metadata?.blurHash}
+        lqip={bannerImage.asset.metadata?.lqip}
         alt={alt}
       />
     </>

@@ -1,4 +1,3 @@
-import {Input} from '@headlessui/react'
 import {BlockH2, BlockNormal, Button} from '@repo/frontend'
 import {clsx} from 'clsx'
 
@@ -23,7 +22,7 @@ const Subscribe = () => (
         className="flex flex-col items-center gap-3 md:flex-row"
       >
         <div className="formkit-field flex-1">
-          <Input
+          <input
             name="email_address"
             aria-label="Email address"
             placeholder="Your email address"
@@ -33,7 +32,7 @@ const Subscribe = () => (
               'block w-full rounded-lg border border-transparent bg-white text-gray-950 shadow-sm ring-1 ring-black/10',
               'dark:bg-blue-950 dark:text-white dark:ring-blue-300',
               'p-2 text-base/6 sm:text-sm/6',
-              'data-focus:outline-2 data-focus:-outline-offset-1 data-focus:outline-black dark:data-focus:outline-white',
+              'focus:outline-2 focus:-outline-offset-1 focus:outline-black dark:focus:outline-white',
             )}
           />
         </div>

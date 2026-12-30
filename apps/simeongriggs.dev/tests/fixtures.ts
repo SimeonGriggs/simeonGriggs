@@ -30,7 +30,7 @@ const articleStub = {
       _id: 'image-0123456789abcdef0123456789abcdef01234567-1200x800-jpg',
       _type: 'sanity.imageAsset',
       altText: 'Banner description',
-      metadata: {blurHash: null},
+      metadata: {lqip: 'data:image/png;base64,placeholder'},
     },
   },
 }
@@ -42,6 +42,14 @@ export const article = {
   content: [
     heading,
     block('body', 'normal', 'Body of the first article'),
+    {
+      _type: 'code',
+      _key: 'code',
+      language: 'typescript',
+      // Long enough that React would normally send it after the page
+      code: 'export const answer = 42\n'.repeat(100),
+      highlightedLines: [],
+    },
     {
       _type: 'image',
       _key: 'photo',
@@ -115,7 +123,7 @@ export const home = [
     _type: 'youTubeVideo',
     title: 'First video',
     published: '2026-04-01',
-    thumbnailUrl: 'https://example.com/thumbnail.jpg',
+    thumbnailUrl: 'https://i.ytimg.com/vi/abc/maxresdefault.jpg',
     duration: 'PT1M',
     summary: 'Summary of the video',
     link: 'https://www.youtube.com/watch?v=abc',

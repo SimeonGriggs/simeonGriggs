@@ -5,9 +5,8 @@ import {OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH, PROD_OG_URL} from '@repo/constants'
 import Article from '~/components/Article'
 import {skipContentReload} from '~/lib/revalidation'
 import type {loader as layoutLoader} from '~/routes/_website'
-import {getRequestClient} from '~/sanity/preview.server'
+import {fetchContent} from '~/sanity/content.server'
 import {ARTICLE_QUERY} from '~/sanity/queries'
-import type {Article as ArticleType} from '~/types/article'
 import {articleZ} from '~/types/article'
 import type {Route} from './+types/_website.$slug'
 
@@ -67,14 +66,12 @@ export const meta: MetaFunction<
 }
 
 export const loader = async ({request, params, context}: Route.LoaderArgs) => {
-  const query = ARTICLE_QUERY
-
-  const sanity = await getRequestClient(request, context)
-  const article = await sanity
-    .fetch<ArticleType | null>(query, params)
-    .then((result) => {
-      return result ? articleZ.parse(result) : null
-    })
+  const article = await fetchContent({
+    request,
+    context,
+    query: ARTICLE_QUERY,
+    params: {slug: params.slug},
+  }).then((result) => (result ? articleZ.parse(result) : null))
 
   if (!article) {
     throw new Response(`Article not found`, {status: 404})

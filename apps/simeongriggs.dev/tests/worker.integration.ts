@@ -35,6 +35,7 @@ function answerQuery(url: URL) {
 
   if (query.includes('_id == "siteMeta"')) return siteMeta
   if (query.includes('"externalArticle"')) return home
+  if (query.includes('defined(image.asset)')) return article.image
   if (query.includes('slug.current == $slug')) {
     return (
       [article, seoArticle, unfinishedArticle].find(
@@ -111,6 +112,30 @@ test('article images load lazily and reserve their cropped size', async () => {
   const photo = html.match(/<img[^>]*alt="Photo description"[^>]*>/)?.[0] ?? ''
   assert.match(photo, /loading="lazy"/)
   assert.match(photo, /width="1000" height="1000"/)
+})
+
+test('code is highlighted in the page itself, without scripts', async () => {
+  const html = await (await server.fetch(`/${article.slug.current}`)).text()
+  const main = html.match(/<main[\s\S]*?<\/main>/)?.[0] ?? ''
+  assert.match(main, /class="token keyword[^"]*"[^>]*>export</)
+})
+
+test('home page shows its banner and small video thumbnails', async () => {
+  const html = await (await server.fetch('/')).text()
+  assert.ok(html.includes('alt="Banner description"'))
+  assert.ok(html.includes('url(data:image/png;base64,placeholder)'))
+  assert.ok(html.includes('/vi_webp/abc/maxresdefault.webp 1280w'))
+})
+
+test('only links loaded ahead of a click are kept by the browser', async () => {
+  const load = async (headers: Record<string, string>) => {
+    const url = `/${article.slug.current}.data`
+    const response = await server.fetch(url, {headers})
+    assert.equal(response.status, 200)
+    return response.headers.get('cache-control')
+  }
+  assert.equal(await load({'sec-purpose': 'prefetch'}), 'private, max-age=30')
+  assert.equal(await load({}), null)
 })
 
 test('unfinished content does not stop an article from rendering', async () => {
