@@ -1,113 +1,86 @@
-import {createImageUrlBuilder} from '@sanity/image-url'
 import {clsx} from 'clsx'
-import {motion} from 'framer-motion'
-import type {PropsWithChildren} from 'react'
+import {ViewTransition} from 'react'
 import {Blurhash} from 'react-blurhash'
-import {z} from 'zod'
-
-import {useSanityConfig} from '~/hooks/useSanityConfig'
 
 import {EMPTY_IMAGE} from './emptyImage'
-import type {BannerSize} from './getNewBannerSize'
 
-const bannerConfigZ = z.object({
-  key: z.union([z.literal(`mobile`), z.literal(`desktop`)]),
-  width: z.number(),
-  height: z.number(),
-  className: z.string(),
-})
+export const DESKTOP_WIDTH = 800
+export const DESKTOP_HEIGHT = 1400
 
-type BannerConfig = z.infer<typeof bannerConfigZ>
-
-const bannerConfigDesktop: BannerConfig = {
-  key: `desktop`,
-  width: 800,
-  height: 1400,
-  className: `hidden md:block`,
+type DesktopProps = {
+  isHome: boolean
+  src: string
+  blurHash?: string | null
+  alt: string
 }
 
-type DesktopProps = PropsWithChildren<{
-  isHome: boolean
-  bannerImage: any
-  bannerSize: BannerSize
-  alt: string
-}>
+const noop = () => {}
 
+/**
+ * Moves, resizes and cross-fades the banner when navigating between pages. The
+ * timing is in the `::view-transition` rules in packages/tailwind/app.css
+ *
+ * The key swaps the banner for a new one with the same name when it changes,
+ * which React animates. Updates are off because the router also renders when a
+ * link is clicked, and animating that would delay the page.
+ */
 export function Desktop(props: DesktopProps) {
-  const {isHome, bannerImage, bannerSize, alt} = props
-  const sanity = useSanityConfig()
+  const {isHome, src, blurHash, alt} = props
 
   return (
-    <motion.div
-      initial={{opacity: 0, ...bannerSize.wrapper}}
-      animate={{opacity: 1, ...bannerSize.wrapper}}
-      exit={{opacity: 0, ...bannerSize.wrapper}}
-      transition={{duration: 0.33}}
-      className={clsx(
-        `pointer-events-none top-0 z-20 hidden h-screen w-screen origin-top-left md:block`,
-        isHome ? `fixed` : `fixed`,
-      )}
+    <ViewTransition
+      key={`${isHome ? 'home' : 'page'}-${src}`}
+      name="banner"
+      default="banner"
+      update="none"
     >
-      <motion.div
-        className="absolute inset-0 h-32 bg-blue-500 md:right-auto md:h-screen md:w-4/12 lg:w-6/16"
-        initial={{opacity: 0, ...bannerSize.image}}
-        animate={{opacity: 1, ...bannerSize.image}}
-        exit={{opacity: 0, ...bannerSize.image}}
-        transition={{duration: 0.33}}
+      {/* The visible part of the image, measured in columns of the page grid */}
+      <div
+        className={clsx(
+          `pointer-events-none fixed z-20 hidden overflow-hidden [--col:calc(100vw/12)] md:block lg:[--col:calc(100vw/16)]`,
+          isHome
+            ? `inset-y-(--col) left-(--col) w-[calc(var(--col)*3)] lg:w-[calc(var(--col)*5)]`
+            : `inset-y-0 left-0 w-(--col) lg:w-[calc(var(--col)*3)]`,
+        )}
       >
-        {/* TypeScript????!!! */}
-        {typeof bannerImage !== 'string' &&
-          'asset' in bannerImage &&
-          'metadata' in bannerImage.asset &&
-          bannerImage?.asset?.metadata?.blurHash && (
-            <div
-              className={clsx(
-                bannerConfigDesktop.className,
-                `absolute inset-0 max-w-screen overflow-hidden object-cover`,
-              )}
-            >
+        {/* The whole image, which stays the height of the screen */}
+        <div
+          className={clsx(
+            `absolute h-screen w-[calc(var(--col)*4)] bg-blue-500 lg:w-[calc(var(--col)*6)]`,
+            isHome
+              ? `-top-(--col) -left-(--col) translate-x-1/6 scale-[calc(10/12)] lg:translate-x-1/8 lg:scale-[calc(15/16)]`
+              : `top-0 left-0 -translate-x-1/10 lg:-translate-x-1/5`,
+          )}
+        >
+          {blurHash ? (
+            <div className="absolute inset-0 overflow-hidden">
               <Blurhash
-                hash={bannerImage.asset.metadata.blurHash}
-                width={bannerConfigDesktop.width}
-                height={bannerConfigDesktop.height}
+                hash={blurHash}
+                width={DESKTOP_WIDTH}
+                height={DESKTOP_HEIGHT}
                 resolutionX={32}
                 resolutionY={32}
                 punch={1}
               />
             </div>
-          )}
-        {typeof bannerImage !== 'string' && 'asset' in bannerImage && (
+          ) : null}
           <picture>
             <source media="(max-width: 767.98px)" srcSet={EMPTY_IMAGE} />
-            <motion.img
+            <img
               loading="eager"
               fetchPriority="high"
-              key={[
-                bannerConfigDesktop.key,
-                JSON.stringify(bannerImage.asset),
-              ].join('-')}
-              src={createImageUrlBuilder(sanity)
-                .image(bannerImage)
-                .height(bannerConfigDesktop.height)
-                .width(bannerConfigDesktop.width)
-                .auto('format')
-                .quality(80)
-                .toString()}
+              src={src}
               alt={alt}
-              className={clsx(
-                bannerConfigDesktop.className,
-                `absolute inset-0 h-full object-cover md:min-h-screen`,
-              )}
-              height={bannerConfigDesktop.height}
-              width={bannerConfigDesktop.width}
-              initial={{opacity: 0}}
-              animate={{opacity: 1}}
-              transition={{duration: 0.33}}
-              exit={{opacity: 0}}
+              className="absolute inset-0 h-full min-h-screen object-cover"
+              width={DESKTOP_WIDTH}
+              height={DESKTOP_HEIGHT}
+              // React delays the page until images inside a ViewTransition
+              // load, unless they have an onLoad handler
+              onLoad={noop}
             />
           </picture>
-        )}
-      </motion.div>
-    </motion.div>
+        </div>
+      </div>
+    </ViewTransition>
   )
 }

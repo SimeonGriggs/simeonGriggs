@@ -28,7 +28,6 @@
     "@sanity/visual-editing": "^6.3.0",
     "@tailwindcss/vite": "^4.3.5",
     "blurhash": "^2.0.5",
-    "framer-motion": "^14.14.0",
     "isbot": "^5.2.10",
     "react": "^19.3.1",
     "react-blurhash": "^0.3.0",
