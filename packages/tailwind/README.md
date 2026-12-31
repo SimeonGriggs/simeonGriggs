@@ -41,7 +41,7 @@ export default defineConfig({
 ## Features
 
 - Custom color palette based on Carbon Design System
-- Custom fonts (JetBrains Mono, Inter, Archivo)
+- Custom fonts (JetBrains Mono, Archivo)
 - Pre-configured Tailwind theme
 - Custom utility classes and components
 - Responsive design utilities
@@ -66,14 +66,11 @@ The package includes a comprehensive color system with:
 ## Fonts
 
 - **JetBrains Mono**: Monospace font for code
-- **Inter**: Sans-serif font for UI text
-- **Archivo**: Display font for headings
+- **Archivo**: Sans-serif font for headings and text
 
 ## Custom Components
 
-- `.button`: Pre-styled button component
 - `.wave`: Animated wave effect
-- `.text-vertical`: Vertical text utility
 
 ## Development
 

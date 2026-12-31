@@ -6,11 +6,7 @@
     "lint": "oxlint --fix",
     "doctor": "react-doctor . --yes --no-telemetry --blocking warning",
     "format": "prettier --write .",
-    "typecheck": "pnpm -r typecheck && tsc -p apps/functions",
-    "syncpack:list": "syncpack list",
-    "syncpack:lint": "syncpack lint",
-    "syncpack:fix": "syncpack fix",
-    "syncpack:update": "syncpack update"
+    "typecheck": "pnpm -r typecheck && tsc -p apps/functions"
   },
   "packageManager": "pnpm@12.15.0",
   "dependencies": {
@@ -24,7 +20,6 @@
     "@sanity/functions": "1.10.1",
     "oxlint": "1.100.0",
     "react-doctor": "^0.9.23",
-    "syncpack": "15.3.3",
     "typescript": "^7.1.2"
   }
 }

@@ -37,7 +37,6 @@
   "devDependencies": {
     "@cloudflare/vite-plugin": "^1.72.4",
     "@cloudflare/workers-types": "^5.20261223.1",
-    "@portabletext/types": "^4.0.3",
     "@react-router/dev": "^8.5.5",
     "@types/node": "^26.6.12",
     "@types/pngjs": "^6.0.5",

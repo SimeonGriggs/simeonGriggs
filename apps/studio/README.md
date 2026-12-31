@@ -6,8 +6,6 @@ Set the GitHub repository secret `SANITY_STUDIO_DEPLOY` to a Sanity project depl
 
 The workflow installs the locked dependencies, builds once, then runs `sanity deploy --no-build --yes --schema-required --url simeongriggs`. Schema upload failures fail the deployment. The project and dataset live in `sanity.cli.ts`; the hostname is fixed so CI cannot select a different Studio interactively.
 
-`vercel.json` disables automatic Vercel Git deployments for this Studio. Existing Vercel deployments remain available during the cutover. The website Worker continues to publish exclusively through Cloudflare Builds.
-
 For development, run `pnpm --filter simeongriggs-studio dev`. To verify without publishing, run `pnpm --filter simeongriggs-studio build`.
 
 [Sanity hosting and CI deployment](https://www.sanity.io/docs/studio/deployment)

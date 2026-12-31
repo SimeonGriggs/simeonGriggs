@@ -1,7 +1,6 @@
 packages:
   - 'apps/simeongriggs.dev'
   - 'apps/studio'
-  - 'apps/functions/comment-telegram'
   - 'apps/functions/update-tints-readme'
   - 'apps/functions/format-code'
   - 'packages/sanity'
