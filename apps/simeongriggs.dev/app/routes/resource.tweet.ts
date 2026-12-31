@@ -1,7 +1,6 @@
 import {STUDIO_URL} from '@repo/constants'
 import {validatePreviewUrl} from '@sanity/preview-url-secret'
 
-import {getEnv} from '~/env.server'
 import {fetchTweet, isTweetMediaUrl, TweetError} from '~/lib/tweet'
 import {getPreviewClient} from '~/sanity/preview.server'
 import type {Route} from './+types/resource.tweet'
@@ -20,8 +19,8 @@ async function loadMedia(url: string) {
 }
 
 async function load({request, context}: Route.LoaderArgs) {
-  // Reading from X costs money, so only the Studio may ask. It proves itself
-  // with the same kind of short-lived secret that turns preview on.
+  // Only the Studio may ask, so that strangers can't download through this site.
+  // It proves itself with the short-lived secret that also turns preview on.
   const {isValid} = await validatePreviewUrl(
     getPreviewClient(context),
     request.url,
@@ -35,11 +34,7 @@ async function load({request, context}: Route.LoaderArgs) {
   const id = searchParams.get('id') ?? ''
   if (!/^\d{1,19}$/.test(id)) throw new TweetError('Not a post ID.', 400)
 
-  const token = getEnv(context).X_BEARER_TOKEN
-  if (!token) {
-    throw new TweetError('The website has no X_BEARER_TOKEN secret yet.', 503)
-  }
-  return Response.json(await fetchTweet(id, token))
+  return Response.json(await fetchTweet(id))
 }
 
 /** Lets the Studio copy a post, and its photos and videos, into Sanity. */
