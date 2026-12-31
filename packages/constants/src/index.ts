@@ -11,3 +11,6 @@ export const LOCAL_OG_URL = LOCAL_URL
 
 export const SANITY_PROJECT_ID = 'az8av6xl'
 export const SANITY_DATASET = 'production'
+
+export {getTweetId} from './tweet'
+export type {TweetCopy, TweetCopyMedia} from './tweet'

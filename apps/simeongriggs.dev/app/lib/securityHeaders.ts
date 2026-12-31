@@ -41,6 +41,8 @@ export function contentSecurityPolicy(nonce: string) {
       'https://cdn.sanity.io',
       'https://i.ytimg.com',
     ],
+    // Videos copied from X
+    'media-src': ["'self'", 'https://cdn.sanity.io'],
     'font-src': ["'self'", 'data:', 'https://cdn.tldraw.com'],
     'connect-src': [
       "'self'",

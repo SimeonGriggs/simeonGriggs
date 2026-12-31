@@ -10,6 +10,7 @@ import {portableTextType} from './objects/portableTextType'
 import {buttonType} from './objects/buttonType'
 import {seoType} from './objects/seoType'
 import {videoType} from './objects/videoType'
+import {tweetType} from './objects/tweetType'
 import {externalArticleType} from './documents/externalArticleType'
 
 export const schemaTypes = [
@@ -25,6 +26,7 @@ export const schemaTypes = [
   portableTextType,
   buttonType,
   videoType,
+  tweetType,
   linkType,
   breakType,
   codeSandboxType,

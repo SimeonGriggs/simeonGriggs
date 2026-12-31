@@ -60,6 +60,34 @@ export const article = {
         altText: 'Photo description',
       },
     },
+    {
+      _type: 'tweet',
+      _key: 'tweet',
+      url: 'https://x.com/someone/status/123',
+      text: 'Thanks @friend, see https://example.com/',
+      publishedAt: '2026-03-04T05:06:07.000Z',
+      author: {name: 'Some One', handle: 'someone'},
+      media: [
+        {
+          _type: 'tweetMedia',
+          _key: 'media-0',
+          kind: 'video',
+          image: {
+            asset: {
+              _ref: 'image-0123456789abcdef0123456789abcdef01234567-1280x720-jpg',
+            },
+          },
+          video: {
+            asset: {_ref: 'file-0123456789abcdef0123456789abcdef01234567-mp4'},
+          },
+        },
+      ],
+      quoted: {
+        url: 'https://x.com/other/status/122',
+        text: 'The post being quoted',
+        author: {name: 'Other', handle: 'other'},
+      },
+    },
   ],
 }
 
@@ -96,6 +124,8 @@ export const unfinishedArticle = {
     splitHeading,
     {_type: 'image', _key: 'image', asset: null},
     {_type: 'video', _key: 'video', url: null},
+    {_type: 'tweet', _key: 'tweet'},
+    {_type: 'tweet', _key: 'link', url: 'https://x.com/someone/status/9'},
     {_type: 'video', _key: 'bad-video', url: 'not a url'},
     {_type: 'gallery', _key: 'gallery', images: null},
     {

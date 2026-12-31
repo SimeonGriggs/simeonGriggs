@@ -6,6 +6,7 @@ import TypeTldraw from '../components/tldraw'
 import {TypeCode} from './types-code'
 import {TypeGallery} from './types-gallery'
 import {TypeTalks} from './types-talks'
+import {TypeTweet} from './types-tweet'
 import {TypeVideo} from './types-video'
 
 export const typeComponents: Partial<PortableTextComponents> = {
@@ -35,5 +36,6 @@ export const typeComponents: Partial<PortableTextComponents> = {
     codeSandbox: TypeCodeSandbox,
     button: TypeButton,
     video: TypeVideo,
+    tweet: TypeTweet,
   },
 }
