@@ -71,6 +71,7 @@ export const portableTextType = defineType({
     {type: 'tldraw', title: 'Drawing', options: {height: 400}},
     {type: 'button'},
     {type: 'video'},
+    {type: 'tweet'},
     {type: 'break', icon: RemoveIcon},
     {type: 'codeSandbox', icon: PackageIcon},
     {

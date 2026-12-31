@@ -44,6 +44,7 @@ Configure these secrets in Production and Previews Base:
 
 - `SANITY_READ_TOKEN`: a Viewer token that lets Studio preview read drafts
 - `SANITY_SESSION_SECRET`: any random string, used to sign the preview cookie
+- `X_BEARER_TOKEN` (optional): the app-only Bearer Token of an X developer app, which lets Studio copy posts from X into an article. Posts already copied don't need it
 
 The empty `previews` block lets Worker Previews use the runtime settings stored in Previews Base. Do not pass `--ignore-base-config`. The `keep_vars` setting preserves Production variables when CF Builds deploys. Production and Worker Previews use separate runtime settings.
 

@@ -22,6 +22,7 @@ const server = createTestHarness({
       vars: {
         VITE_SANITY_PROJECT_ID: 'testproject',
         VITE_SANITY_DATASET: 'test',
+        SANITY_READ_TOKEN: 'test',
       },
     },
   ],
@@ -112,6 +113,52 @@ test('article images load lazily and reserve their cropped size', async () => {
   const photo = html.match(/<img[^>]*alt="Photo description"[^>]*>/)?.[0] ?? ''
   assert.match(photo, /loading="lazy"/)
   assert.match(photo, /width="1000" height="1000"/)
+})
+
+test('posts from X need nothing from X, and no scripts', async () => {
+  const response = await server.fetch(`/${article.slug.current}`)
+  const html = await response.text()
+  const post = html.match(/<figure[\s\S]*<\/figure>/)?.[0] ?? ''
+
+  assert.match(post, /<a href="https:\/\/x\.com\/friend"[^>]*>@friend<\/a>/)
+  assert.match(post, /<a href="https:\/\/example\.com\/"[^>]*>example\.com</)
+  assert.ok(post.includes('The post being quoted'))
+
+  const video = post.match(/<video[^>]*>/)?.[0] ?? ''
+  assert.match(video, /src="https:\/\/cdn\.sanity\.io\/files\/[^"]+\.mp4"/)
+  assert.match(video, /preload="none"/)
+  assert.match(video, /width="1000" height="563"/)
+
+  assert.doesNotMatch(post, /twimg|<script|<iframe/)
+  assert.match(
+    response.headers.get('content-security-policy') ?? '',
+    /media-src [^;]*https:\/\/cdn\.sanity\.io/,
+  )
+})
+
+test('a post that is not copied yet is only a link', async () => {
+  const response = await server.fetch(`/${unfinishedArticle.slug.current}`)
+  assert.match(
+    await response.text(),
+    /<a href="https:\/\/x\.com\/someone\/status\/9"[^>]*>View this post on X</,
+  )
+})
+
+test('only the Studio can copy posts through the website', async () => {
+  const load = (query: string, origin: string) =>
+    server.fetch(`/resource/tweet?${query}`, {headers: {origin}})
+
+  const studio = await load('id=1', 'https://simeongriggs.sanity.studio')
+  assert.equal(studio.status, 401)
+  // Lets the Studio read the reason
+  assert.equal(
+    studio.headers.get('access-control-allow-origin'),
+    'https://simeongriggs.sanity.studio',
+  )
+
+  const other = await load('id=1', 'https://example.com')
+  assert.equal(other.status, 401)
+  assert.equal(other.headers.get('access-control-allow-origin'), null)
 })
 
 test('code is highlighted in the page itself, without scripts', async () => {

@@ -4,6 +4,7 @@ export interface AppEnv {
   ASSETS?: Fetcher
   SANITY_READ_TOKEN?: string
   SANITY_SESSION_SECRET?: string
+  X_BEARER_TOKEN?: string
   VITE_SANITY_PROJECT_ID?: string
   VITE_SANITY_DATASET?: string
   VITE_SANITY_API_VERSION?: string
