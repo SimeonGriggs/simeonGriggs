@@ -225,11 +225,6 @@ a {
   }
 }
 
-@utility text-vertical {
-  writing-mode: vertical-rl;
-  text-orientation: mixed;
-}
-
 /* Each font has a small file for English text. The complete one has the same name,
    and browsers only download it for a page that uses its other characters.
    See FONTS.md for how to make the small files. */
@@ -322,22 +317,6 @@ a {
 }
 
 @layer components {
-  .button {
-    @apply inline-flex scale-100 cursor-pointer items-center justify-center border-0 bg-blue-500 p-6 text-center font-mono text-base leading-none whitespace-nowrap text-white no-underline transition-all duration-200;
-  }
-
-  .button:hover {
-    @apply scale-105 bg-blue-600 text-white outline-none;
-  }
-
-  .button:focus {
-    @apply scale-[1.025] bg-blue-700 text-blue-100 outline-none;
-  }
-
-  .button[disabled] {
-    @apply pointer-events-none bg-blue-100 text-blue-200;
-  }
-
   .wave {
     animation-name: wave-animation; /* Refers to the name of your @keyframes element below */
     animation-duration: 2.5s; /* Change to speed up or slow down */
@@ -378,20 +357,4 @@ a {
       transform: rotate(0deg);
     }
   }
-
-  /* .prose [block-key] {
-    @apply relative;
-  }
-
-  .prose canvas {
-    @apply h-auto max-w-full;
-  }
-
-  .intro a {
-    @apply underline;
-  }
-
-  .intro a:hover {
-    @apply bg-white text-blue-500 no-underline;
-  } */
 }

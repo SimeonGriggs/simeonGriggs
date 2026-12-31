@@ -47,15 +47,13 @@ Configure these secrets in Production and Previews Base:
 
 The empty `previews` block lets Worker Previews use the runtime settings stored in Previews Base. Do not pass `--ignore-base-config`. The `keep_vars` setting preserves Production variables when CF Builds deploys. Production and Worker Previews use separate runtime settings.
 
-Previews Base contains a verified copy of the three Production public variables. Cloudflare cannot export secret values; copy secrets from their original secure source using `wrangler preview base-config secret bulk` (or `secret put`). These settings commands do not publish Worker code. Never print or commit secret values. Base secret changes apply to newly created Previews; existing Previews need their secrets updated separately.
+Cloudflare cannot export secret values; copy secrets from their original secure source using `wrangler preview base-config secret bulk` (or `secret put`). These settings commands do not publish Worker code. Never print or commit secret values. Base secret changes apply to newly created Previews; existing Previews need their secrets updated separately.
 
 For local development, put values in the gitignored `.dev.vars` file. This local file is not the source of truth for remote runtime settings.
 
 ## Worker Previews
 
 CF Builds uses `npx wrangler preview` for non-production branches. Project Wrangler must remain at `4.135.0` or later. Keep the empty `previews` block and configure values in Previews Base so each new Preview receives its runtime settings without checked-in duplicates.
-
-Previews Base has the three public variables copied from Production and both secrets loaded from the supplied local source. Secret names were verified without displaying values. New Previews inherit these settings; existing Previews need their secrets updated separately. Cloudflare cannot export Production secret values for comparison.
 
 Do not run the remote preview command locally. Push a branch, wait for CF Builds, and verify the Preview URL before merging.
 

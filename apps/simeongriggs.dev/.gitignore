@@ -5,8 +5,6 @@ node_modules
 /build
 /public/build
 .env
-!.env.template
 .dev.vars
 .wrangler
-.vercel
 .react-router
