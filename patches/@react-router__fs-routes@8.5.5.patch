@@ -1,0 +1,22 @@
+diff --git a/dist/index.js b/dist/index.js
+index 9f096a66dbf7a5cae4a7f0a0a0cffa2741ee7097..8bb7f7bc2d6c374890ba2e25da162b8291ffc299 100644
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -11,7 +11,7 @@
+ import fs from "node:fs";
+ import path from "node:path";
+ import { getAppDirectory } from "@react-router/dev/routes";
+-import { makeRe } from "minimatch";
++import { minimatch } from "minimatch";
+ //#region manifest.ts
+ function routeManifestToRouteConfig(routeManifest, rootId = "root") {
+ 	let routeConfigById = {};
+@@ -85,7 +85,7 @@ var PrefixLookupTrie = class {
+ 	}
+ };
+ function flatRoutes$1(appDirectory, ignoredFilePatterns = [], prefix = "routes") {
+-	let ignoredFileRegex = Array.from(new Set(["**/.*", ...ignoredFilePatterns])).map((re) => makeRe(re)).filter((re) => !!re);
++	let ignoredFileRegex = Array.from(new Set(["**/.*", ...ignoredFilePatterns])).map((pattern) => ({ test: (file) => minimatch(file, pattern) }));
+ 	let routesDir = path.join(appDirectory, prefix);
+ 	if (!findFile(appDirectory, "root", routeModuleExts)) throw new Error(`Could not find a root route module in the app directory: ${appDirectory}`);
+ 	if (!fs.existsSync(routesDir)) throw new Error(`Could not find the routes directory: ${routesDir}. Did you forget to create it?`);
