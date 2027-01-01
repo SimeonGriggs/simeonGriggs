@@ -225,6 +225,11 @@ a {
   }
 }
 
+@utility text-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
 /* Each font has a small file for English text. The complete one has the same name,
    and browsers only download it for a page that uses its other characters.
    See FONTS.md for how to make the small files. */
