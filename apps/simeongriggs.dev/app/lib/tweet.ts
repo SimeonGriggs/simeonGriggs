@@ -36,10 +36,7 @@ const postZ = z.object({
   media: z.object({all: z.array(mediaZ).nullish()}).nullish(),
 })
 
-const responseZ = z.object({
-  // The quoted post may be deleted, or not come from X at all
-  status: postZ.extend({quote: postZ.nullish().catch(null)}),
-})
+const responseZ = z.object({status: postZ})
 
 /** An error whose message is meant for the editor in the Studio. */
 export class TweetError extends Error {
@@ -78,7 +75,7 @@ function getMedia(media: z.infer<typeof mediaZ>): TweetCopyMedia[] {
   ]
 }
 
-function getCopy(post: z.infer<typeof postZ>): Omit<TweetCopy, 'quoted'> {
+function getCopy(post: z.infer<typeof postZ>): TweetCopy {
   return {
     url: post.url,
     text: post.text.trim(),
@@ -110,10 +107,7 @@ export async function fetchTweet(
   }
 
   const {status} = responseZ.parse(await response.json())
-  return {
-    ...getCopy(status),
-    ...(status.quote && {quoted: getCopy(status.quote)}),
-  }
+  return getCopy(status)
 }
 
 /** Only X's own media servers, so this can't be used to reach other sites. */

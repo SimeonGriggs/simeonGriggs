@@ -15,7 +15,6 @@ import {
   type ObjectInputProps,
   type SanityClient,
   set,
-  unset,
   useClient,
   useCurrentUser,
 } from 'sanity'
@@ -117,15 +116,9 @@ export function TweetInput(props: ObjectInputProps) {
 
       setStatus({type: 'working', message: 'Saving photos and videos…'})
       const copy = createCopier(client, secret)
-      const [post, quoted] = await Promise.all([
-        copy(tweet),
-        tweet.quoted ? copy(tweet.quoted) : undefined,
-      ])
+      const post = await copy(tweet)
 
-      onChange([
-        ...Object.entries(post).map(([name, field]) => set(field, [name])),
-        quoted ? set(quoted, ['quoted']) : unset(['quoted']),
-      ])
+      onChange(Object.entries(post).map(([name, field]) => set(field, [name])))
       setStatus({type: 'idle'})
     } catch (error) {
       setStatus({

@@ -15,7 +15,7 @@ const urlField = defineField({
     }),
 })
 
-/** Shared by the post and the post it quotes. */
+/** Filled in from X by `TweetInput`. */
 const copiedFields = [
   defineField({name: 'text', type: 'text', rows: 4}),
   defineField({name: 'publishedAt', type: 'datetime'}),
@@ -86,14 +86,6 @@ export const tweetType = defineType({
   fields: [
     urlField,
     ...copiedFields.map((field) => ({...field, fieldset: 'copy'})),
-    defineField({
-      name: 'quoted',
-      title: 'Quoted post',
-      type: 'object',
-      fieldset: 'copy',
-      options: {collapsible: true, collapsed: true},
-      fields: [defineField({name: 'url', type: 'url'}), ...copiedFields],
-    }),
   ],
   preview: {
     select: {

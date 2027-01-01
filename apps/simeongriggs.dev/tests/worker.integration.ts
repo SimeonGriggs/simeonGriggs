@@ -122,7 +122,7 @@ test('posts from X need nothing from X, and no scripts', async () => {
 
   assert.match(post, /<a href="https:\/\/x\.com\/friend"[^>]*>@friend<\/a>/)
   assert.match(post, /<a href="https:\/\/example\.com\/"[^>]*>example\.com</)
-  assert.ok(post.includes('The post being quoted'))
+  assert.ok(!post.includes('The post being quoted'))
 
   const video = post.match(/<video[^>]*>/)?.[0] ?? ''
   assert.match(video, /src="https:\/\/cdn\.sanity\.io\/files\/[^"]+\.mp4"/)

@@ -40,15 +40,14 @@ const post = {
       },
     ],
   },
-  quote: null as object | null,
+  quote: {text: 'Quoted'},
 }
 
 const answer = (body: object, status = 200) =>
   (async () => Response.json(body, {status})) as unknown as typeof fetch
 
 test('copies a post with its media, at a sensible size', async () => {
-  const quote = {...post, text: 'Quoted', media: null}
-  const tweet = await fetchTweet('10', answer({status: {...post, quote}}))
+  const tweet = await fetchTweet('10', answer({status: post}))
 
   assert.equal(tweet.text, 'Q&A: https://example.com/a')
   assert.equal(tweet.publishedAt, '2026-01-02T03:04:05.000Z')
@@ -66,14 +65,7 @@ test('copies a post with its media, at a sensible size', async () => {
       alt: undefined,
     },
   ])
-  assert.equal(tweet.quoted?.text, 'Quoted')
-})
-
-test('copies a post without the quote when that is unavailable', async () => {
-  const quote = {type: 'tombstone', reason: 'deleted'}
-  const tweet = await fetchTweet('10', answer({status: {...post, quote}}))
-  assert.equal(tweet.author.name, 'Some One')
-  assert.equal(tweet.quoted, undefined)
+  assert.doesNotMatch(JSON.stringify(tweet), /Quoted/)
 })
 
 test('explains a missing post and an outage', async () => {
