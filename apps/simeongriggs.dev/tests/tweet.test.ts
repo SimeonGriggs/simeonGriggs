@@ -5,89 +5,58 @@ import {getTweetId} from '@repo/constants'
 import {splitTweetText} from '../../../packages/frontend/src/components/tweet-text'
 import {fetchTweet, isTweetMediaUrl} from '../app/lib/tweet'
 
-const users = [
-  {
-    id: 'u1',
-    name: 'Some One',
-    username: 'someone',
-    profile_image_url: 'https://pbs.twimg.com/profile_images/1/a_normal.jpg',
-  },
-]
-const mp4 = (bit_rate: number) => ({
-  content_type: 'video/mp4',
-  url: `https://video.twimg.com/${bit_rate}.mp4`,
-  bit_rate,
-})
-
-/** Answers like X's API, by post ID. */
-function mockApi(posts: Record<string, object>) {
-  return (async (input: URL) => {
-    const body = posts[input.pathname.split('/').at(-1)!]
-    return Response.json(body ?? {errors: [{title: 'Not Found Error'}]}, {
-      status: body ? 200 : 404,
-    })
-  }) as unknown as typeof fetch
+const author = {
+  name: 'Some One',
+  screen_name: 'someone',
+  avatar_url: 'https://pbs.twimg.com/profile_images/1/a_200x200.jpg',
 }
-
+const mp4 = (bitrate: number) => ({
+  container: 'mp4',
+  url: `https://video.twimg.com/${bitrate}.mp4`,
+  bitrate,
+})
 const post = {
-  data: {
-    id: '10',
-    author_id: 'u1',
-    created_at: '2026-01-02T03:04:05.000Z',
-    text: '@friend Q&amp;A: https://t.co/a https://t.co/q https://t.co/m',
-    display_text_range: [8, 60],
-    entities: {
-      urls: [
-        {url: 'https://t.co/a', expanded_url: 'https://example.com/a'},
-        {url: 'https://t.co/q', expanded_url: 'https://x.com/other/status/9'},
-        {
-          url: 'https://t.co/m',
-          expanded_url: 'https://x.com/someone/status/10/video/1',
-          media_key: 'm2',
-        },
-      ],
-    },
-    attachments: {media_keys: ['m1', 'm2']},
-    referenced_posts: [{type: 'quoted', id: '9'}],
-  },
-  includes: {
-    users,
-    media: [
+  url: 'https://x.com/someone/status/10',
+  text: 'Q&A: https://example.com/a',
+  created_timestamp: 1767323045,
+  author,
+  media: {
+    all: [
       {
-        media_key: 'm2',
+        type: 'photo',
+        url: 'https://pbs.twimg.com/photo.jpg?name=orig',
+        altText: 'A photo',
+      },
+      {
         type: 'video',
-        preview_image_url: 'https://pbs.twimg.com/still.jpg',
-        variants: [
-          {content_type: 'application/x-mpegURL', url: 'https://a/b.m3u8'},
+        url: 'https://video.twimg.com/10368000.mp4',
+        thumbnail_url: 'https://pbs.twimg.com/still.jpg',
+        formats: [
+          {container: 'm3u8', url: 'https://video.twimg.com/list.m3u8'},
           mp4(832_000),
           mp4(10_368_000),
           mp4(2_176_000),
         ],
       },
-      {
-        media_key: 'm1',
-        type: 'photo',
-        url: 'https://pbs.twimg.com/photo.jpg',
-        alt_text: 'A photo',
-      },
     ],
   },
+  quote: null as object | null,
 }
 
-test('copies a post with its media, in order and at a sensible size', async () => {
-  const quoted = {
-    data: {id: '9', author_id: 'u1', created_at: '2026-01-01', text: 'Quoted'},
-    includes: {users},
-  }
-  const tweet = await fetchTweet('10', 't', mockApi({10: post, 9: quoted}))
+const answer = (body: object, status = 200) =>
+  (async () => Response.json(body, {status})) as unknown as typeof fetch
+
+test('copies a post with its media, at a sensible size', async () => {
+  const quote = {...post, text: 'Quoted', media: null}
+  const tweet = await fetchTweet('10', answer({status: {...post, quote}}))
 
   assert.equal(tweet.text, 'Q&A: https://example.com/a')
-  assert.equal(tweet.url, 'https://x.com/someone/status/10')
-  assert.match(tweet.author.avatarUrl ?? '', /a_200x200\.jpg$/)
+  assert.equal(tweet.publishedAt, '2026-01-02T03:04:05.000Z')
+  assert.equal(tweet.author.handle, 'someone')
   assert.deepEqual(tweet.media, [
     {
       kind: 'photo',
-      imageUrl: 'https://pbs.twimg.com/photo.jpg',
+      imageUrl: 'https://pbs.twimg.com/photo.jpg?name=large',
       alt: 'A photo',
     },
     {
@@ -100,18 +69,18 @@ test('copies a post with its media, in order and at a sensible size', async () =
   assert.equal(tweet.quoted?.text, 'Quoted')
 })
 
-test('uses all of a long post, and survives a deleted quote', async () => {
-  const long = {
-    ...post,
-    data: {...post.data, note_post: {text: 'All of it, at last'}},
-  }
-  const tweet = await fetchTweet('10', 't', mockApi({10: long}))
-  assert.equal(tweet.text, 'All of it, at last')
+test('copies a post without the quote when that is unavailable', async () => {
+  const quote = {type: 'tombstone', reason: 'deleted'}
+  const tweet = await fetchTweet('10', answer({status: {...post, quote}}))
+  assert.equal(tweet.author.name, 'Some One')
   assert.equal(tweet.quoted, undefined)
 })
 
-test('explains a missing post', async () => {
-  await assert.rejects(fetchTweet('1', 't', mockApi({})), {status: 404})
+test('explains a missing post and an outage', async () => {
+  await assert.rejects(fetchTweet('1', answer({status: null}, 404)), {
+    status: 404,
+  })
+  await assert.rejects(fetchTweet('1', answer({}, 500)), {status: 502})
 })
 
 test('reads the ID from links to posts only', () => {
