@@ -13,13 +13,7 @@ allowBuilds:
   esbuild: true
   utf-8-validate: false
   workerd: true
-# The tldraw and YouTube plugins still declare Sanity 5 as their peer. tldraw
-# works on Sanity 7 as it is. The YouTube plugin needs newer releases of two of
-# its own dependencies, and a patch because Sanity 7 moved the Preview component.
-# Remove those once both plugins publish a release that supports Sanity 7.
 overrides:
-  'sanity-plugin-youtube-documents>@sanity/studio-secrets': 5.0.3
-  'sanity-plugin-youtube-documents>sanity-plugin-utils': ^3.0.3
   # Security fixes for packages that Sanity, Cloudflare, React Router and Satori
   # still pin to vulnerable versions. Each applies only to those versions, so it
   # stops having an effect once they update. `pnpm audit` shows what is left.
@@ -31,8 +25,3 @@ overrides:
 patchedDependencies:
   # minimatch 11 removed makeRe, so this calls minimatch itself instead.
   '@react-router/fs-routes@8.5.5': patches/@react-router__fs-routes@8.5.5.patch
-  sanity-plugin-youtube-documents@2.0.1: patches/sanity-plugin-youtube-documents@2.0.1.patch
-peerDependencyRules:
-  allowedVersions:
-    'sanity-plugin-tldraw>sanity': '7'
-    'sanity-plugin-youtube-documents>sanity': '7'
