@@ -14,7 +14,6 @@ export type TweetCopy = {
   publishedAt: string
   author: {name: string; handle: string; avatarUrl?: string}
   media: TweetCopyMedia[]
-  quoted?: Omit<TweetCopy, 'quoted'>
 }
 
 export type TweetCopyMedia = {

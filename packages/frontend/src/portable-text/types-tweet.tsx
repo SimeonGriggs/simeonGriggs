@@ -29,8 +29,6 @@ type TweetValue = {
   media?: TweetMediaValue[] | null
 }
 
-type TypeTweetValue = TweetValue & {quoted?: TweetValue | null}
-
 const WIDTH = 1000
 
 /** File IDs hold everything in the address, such as `file-abc123-mp4`. */
@@ -45,9 +43,7 @@ function getFileUrl(field?: AssetField) {
  * A post from X, drawn from the copy saved in Sanity. It is plain HTML: nothing
  * is loaded from X, and video uses the browser's own player.
  */
-export function TypeTweet({
-  value,
-}: PortableTextTypeComponentProps<TypeTweetValue>) {
+export function TypeTweet({value}: PortableTextTypeComponentProps<TweetValue>) {
   if (!value.url) return null
 
   // An editor can add the link before copying the post
@@ -66,32 +62,11 @@ export function TypeTweet({
     )
   }
 
-  return (
-    <TweetCard tweet={value} className="my-10 first:mt-0 last:mb-0">
-      {value.quoted?.url ? (
-        <TweetCard tweet={value.quoted} className="mt-4" />
-      ) : null}
-    </TweetCard>
-  )
-}
-
-type TweetCardProps = {
-  tweet: TweetValue
-  className?: string
-  children?: React.ReactNode
-}
-
-function TweetCard({tweet, className, children}: TweetCardProps) {
-  const {url, text, publishedAt, author, media} = tweet
+  const {url, text, publishedAt, author, media} = value
   const date = publishedAt?.split('T')[0]
 
   return (
-    <figure
-      className={clsx(
-        'rounded-2xl border border-gray-200 p-4 text-gray-950 dark:border-gray-700 dark:text-white',
-        className,
-      )}
-    >
+    <figure className="my-10 rounded-2xl border border-gray-200 p-4 text-gray-950 first:mt-0 last:mb-0 dark:border-gray-700 dark:text-white">
       <figcaption className="flex items-center gap-3 text-sm/5">
         {author?.avatar?.asset ? (
           <img
@@ -114,7 +89,7 @@ function TweetCard({tweet, className, children}: TweetCardProps) {
           ) : null}
         </span>
         <a
-          href={url ?? undefined}
+          href={url}
           target="_blank"
           rel="noopener noreferrer"
           className="shrink-0 self-start text-gray-500 hover:underline dark:text-gray-300"
@@ -123,7 +98,7 @@ function TweetCard({tweet, className, children}: TweetCardProps) {
           {date ? ' on X' : 'View on X'}
         </a>
       </figcaption>
-      <blockquote cite={url ?? undefined}>
+      <blockquote cite={url}>
         {text ? (
           <p className="mt-3 text-base/7 whitespace-pre-line">
             <TweetText text={stegaClean(text)} />
@@ -131,7 +106,6 @@ function TweetCard({tweet, className, children}: TweetCardProps) {
         ) : null}
         {media?.length ? <TweetMedia media={media} /> : null}
       </blockquote>
-      {children}
     </figure>
   )
 }
